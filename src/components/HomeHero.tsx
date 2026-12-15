@@ -85,7 +85,7 @@ export function HomeHero() {
       </div>
 
       <div className="mx-auto mt-12 max-w-5xl px-5 pb-14 md:px-8 md:pb-20">
-        <div className="overflow-hidden rounded-2xl bg-surface text-left shadow-lg">
+        <div className="overflow-hidden rounded-2xl bg-surface text-left shadow-lg" data-nosnippet>
           <div className="flex h-11 items-center gap-3 border-line border-b px-4">
             <TrafficLights />
             <p className="min-w-0 flex-1 truncate text-fg-3 text-xs" aria-hidden="true">
