@@ -70,6 +70,7 @@ export default {
     hint: 'Enter to open · Esc to close',
     groups: { pages: 'Pages', features: 'Features', guides: 'Guides', addons: 'Add-ons' },
   },
+  backToTop: 'Back to top',
   a11y: {
     skip: 'Skip to content',
     main: 'Main',
@@ -80,8 +81,8 @@ export default {
     language: 'Language',
     github: 'Nepal Compliance on GitHub',
     stars: 'stars',
-    site: 'Site',
+    site: 'Product',
     project: 'Project',
-    solutions: 'Software for Nepal',
+    solutions: 'Features',
   },
 }

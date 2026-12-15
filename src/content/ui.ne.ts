@@ -18,6 +18,7 @@ export default {
     hint: 'खोल्न Enter · बन्द गर्न Esc',
     groups: { pages: 'पेजहरू', features: 'फिचरहरू', guides: 'गाइड', addons: 'एड-अन' },
   },
+  backToTop: 'माथि जानुहोस्',
   a11y: {
     skip: 'मुख्य भागमा जानुहोस्',
     main: 'मुख्य',
