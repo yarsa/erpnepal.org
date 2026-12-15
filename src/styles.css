@@ -125,6 +125,15 @@ body {
   font-feature-settings: "cv11", "ss01";
 }
 
+/* Footer wordmark: sized to the container width, fading into the panel. */
+.footer-wordmark {
+  font-size: 11.7cqi;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--fg) 24%, transparent), transparent 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 :lang(ne) {
   font-family: "Noto Sans Devanagari Variable", "Inter Variable", sans-serif;
 }
