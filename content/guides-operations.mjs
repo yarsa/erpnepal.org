@@ -47,7 +47,7 @@ export const guidesOperations = [
   {
     slug: 'attendance-device-integration-guide',
     // Update this date whenever the guide is checked against current rules.
-    reviewed: '2026-09-28',
+    reviewed: '2026-12-28',
     title: 'How to choose an attendance-device integration for Frappe HR',
     description: 'Evaluate exports, APIs, employee mappings, shift rules, and offline recovery before connecting an attendance device to Frappe HR.',
     category: 'Attendance and HR',
@@ -56,10 +56,10 @@ export const guidesOperations = [
       {
         heading: 'Choose the data path',
         paragraphs: [
-          'Frappe HR accepts file imports, API calls, or a sync tool. Trial your exact device first.',
+          'Nepal Compliance includes a sync tool for devices on the common protocol over TCP port 4370. For other devices, Frappe HR accepts file imports or API calls. Trial your exact device first.',
         ],
-        table: { headers: ['Route', 'Evidence to request'], rows: [['File export', 'A real sample with employee identifier, timestamp, and punch type when available.'], ['Vendor API', 'API documentation, access terms, and a test account.'], ['Device sync tool', 'A successful trial with the exact model, firmware, and network.']] },
-        sources: ['device-integration'],
+        table: { headers: ['Route', 'Evidence to request'], rows: [['Nepal Compliance sync tool', 'The device answers on TCP port 4370, and a test punch shows as Processed in Punch Logs.'], ['File export', 'A real sample with employee identifier, timestamp, and punch type when available.'], ['Vendor API', 'API documentation, access terms, and a test account.'], ['Other sync tool', 'A successful trial with the exact model, firmware, and network.']] },
+        sources: ['nc-biometric', 'device-integration'],
       },
       {
         heading: 'Map people and shifts',
@@ -79,14 +79,15 @@ export const guidesOperations = [
     ],
     questions: [
       { question: 'Will every fingerprint or NFC reader work?', answer: 'No. Test the exact equipment.' },
-      { question: 'Is device integration included in Nepal Compliance?', answer: 'No. It is a separate integration.' },
+      { question: 'Is device integration included in Nepal Compliance?', answer: 'Yes. The free app includes a sync tool for devices on the common protocol over TCP port 4370.' },
     ],
     sources: [
+      { id: 'nc-biometric', label: 'Nepal Compliance: Biometric attendance setup', url: 'https://github.com/yarsa/nepal-compliance/blob/master/docs/biometric-attendance.md' },
       { id: 'device-integration', label: 'Frappe HR: Integrating biometric attendance devices', url: 'https://docs.frappe.io/hr/integrating-frappe-hr-with-biometric-attendance-devices' },
       { id: 'auto-attendance', label: 'Frappe HR: Auto Attendance', url: 'https://docs.frappe.io/hr/auto-attendance' },
     ],
     related: ['spreadsheet-to-erpnext'],
-    featureLinks: [{ label: 'Attendance integration options', path: 'addons/attendance-devices/' }, { label: 'Employee records and leave', path: 'features/hr-and-leave/' }],
+    featureLinks: [{ label: 'Biometric attendance devices', path: 'addons/attendance-devices/' }, { label: 'Employee records and leave', path: 'features/hr-and-leave/' }],
   },
   {
     slug: 'spreadsheet-to-erpnext',

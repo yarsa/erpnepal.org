@@ -76,7 +76,7 @@ export function ComplianceMap() {
               {order.map((s) => (count(s) ? <span key={s} className={bar[s]} style={{ flexGrow: count(s) }} /> : null))}
             </div>
             <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-fg-3 text-sm" aria-label={c.columns.status}>
-              {order.map((s) => (
+              {order.filter(count).map((s) => (
                 <li key={s} className="flex items-center gap-1.5">
                   <Node status={s} small />
                   {c.status[s]}

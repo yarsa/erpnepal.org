@@ -107,6 +107,7 @@ export const landings = [
           'Income tax slabs by marital status and fiscal year.',
           'Grades, gratuity and minimum basic salary.',
           'Sick and home leave allocated from days worked.',
+          'Biometric attendance with a free sync tool.',
         ],
       },
       {
@@ -119,7 +120,7 @@ export const landings = [
       },
       {
         heading: 'Leave and attendance on Nepali dates',
-        body: 'Attendance, leave and holidays follow the Bikram Sambat calendar, and the fiscal year is allocated on Nepali dates. Sick and home leave are allocated from days worked, with maximum allowance checks, so leave balances stay in line with your policy.',
+        body: 'Attendance, leave and holidays follow the Bikram Sambat calendar, and the fiscal year is allocated on Nepali dates. Sick and home leave are allocated from days worked, with maximum allowance checks, so leave balances stay in line with your policy. Biometric devices can feed attendance automatically.',
       },
       {
         heading: 'How to start',
@@ -147,7 +148,7 @@ export const landings = [
       },
       {
         question: 'Does it support biometric attendance?',
-        answer: 'Biometric device support is in progress. Each device model needs its own check.',
+        answer: 'Yes, for devices on the common protocol over TCP port 4370. Punches become check-ins, then attendance. Test your device before you rely on it.',
       },
       {
         question: 'What does it cost?',
@@ -356,7 +357,7 @@ export const landings = [
       },
       {
         heading: 'Open source and community',
-        body: 'The code is public on GitHub under GPL-3.0. Report issues, ask questions in GitHub Discussions, or contribute features. Add-ons connect ERPNext to Nepali services such as QR payments, SMS and attendance devices.',
+        body: 'The code is public on GitHub under GPL-3.0. Report issues, ask questions in GitHub Discussions, or contribute features. Add-ons connect ERPNext to Nepali services such as QR payments and SMS, and biometric attendance is built in.',
       },
     ],
     questions: [

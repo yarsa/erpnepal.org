@@ -8,7 +8,7 @@ export default function AddonsPage() {
       crumb="Add-ons"
       eyebrow="Add-on integrations"
       heading="Connect the services your business already uses"
-      lead="Optional integrations, agreed separately from the core app."
+      lead="Attendance devices are built into the free app. The other integrations are optional and agreed separately."
     >
       <CardGrid
         cards={addons.map((a) => ({

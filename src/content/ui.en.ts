@@ -56,7 +56,7 @@ export default {
     references: 'References:',
     questions: 'Questions and answers',
     sources: 'Sources and further reading',
-    sourcesNote: 'Checked 28 September 2026.',
+    sourcesNote: 'Checked',
     related: 'Related guides',
     projectPages: 'Related project pages',
     tableSuffix: 'comparison',

@@ -247,36 +247,75 @@ export const addons = [
   },
   {
     "slug": "attendance-devices",
-    "title": "Attendance device integration options for Frappe HR",
+    "title": "Biometric attendance devices for Frappe HR",
     "shortTitle": "Attendance devices",
     "category": "Attendance",
-    "description": "Attendance device connections for Frappe HR, covering employee check-ins, shift rules, duplicate records, and attendance review.",
-    "intro": "Bring time-clock logs into Frappe HR check-ins. Support depends on the exact device model.",
-    "audience": "For HR teams with time clocks.",
+    "description": "Connect biometric attendance devices to Frappe HR with the free sync tool in Nepal Compliance. Punches become check-ins, then attendance.",
+    "intro": "Biometric attendance is built into Nepal Compliance, at no extra cost. Device punches become Frappe HR check-ins, then attendance.",
+    "audience": "For HR teams with fingerprint, face or card devices.",
     "sections": [
       {
-        "heading": "Map people to devices",
-        "body": "Each device user must map to the right employee.",
+        "heading": "How it works",
+        "body": "A sync tool on an office computer reads your devices every minute and sends the punches to your site over HTTPS. Your site never needs to reach the office network.",
         "items": [
-          "Exact model and firmware.",
-          "Device users mapped to employees.",
-          "Clock and time zone checked."
-        ]
+          "Each punch becomes an Employee Checkin.",
+          "Auto Attendance turns check-ins into attendance for each shift.",
+          "Punches sent twice are ignored, so check-ins are never doubled."
+        ],
+        "image": {
+          "src": "/assets/nepal-compliance/punch-logs.png",
+          "alt": "Attendance Device Log list with punches from two offices, each marked Processed or Duplicate",
+          "caption": "Punch Logs, sample data",
+          "width": 1600,
+          "height": 1000
+        }
       },
       {
-        "heading": "From logs to attendance",
-        "body": "Check-ins feed Frappe HR attendance, with a path for corrections.",
+        "heading": "What you need",
+        "body": "The setup card on the Nepal Compliance workspace walks you through each step.",
         "items": [
-          "Night shifts tested.",
-          "Duplicate and missing punches handled.",
-          "Recovery after a connection outage."
-        ]
+          "A device on the common protocol over TCP port 4370, with a static IP.",
+          "An Ubuntu or Debian computer on the same network.",
+          "Each employee's device user ID set on their Employee record.",
+          "Shift types with Auto Attendance turned on."
+        ],
+        "image": {
+          "src": "/assets/nepal-compliance/biometric-onboarding.png",
+          "alt": "Set Up Biometric Attendance card with six steps, from turning it on to receiving the first punch",
+          "caption": "Setup card on the Nepal Compliance workspace, sample data",
+          "width": 1600,
+          "height": 1000
+        }
+      },
+      {
+        "heading": "Keep an eye on it",
+        "body": "Biometric Settings shows each device's last sync and last error.",
+        "items": [
+          "HR Managers are alerted when a device stops syncing, after 60 minutes by default.",
+          "Punches from unknown users wait until you map them.",
+          "Failed punches show the reason and can be retried."
+        ],
+        "image": {
+          "src": "/assets/nepal-compliance/biometric-settings.png",
+          "alt": "Biometric Settings with two devices syncing, and counts for connection errors, unmapped punches and failed punches",
+          "caption": "Biometric Settings, sample data",
+          "width": 1600,
+          "height": 1000
+        }
       }
     ],
     "questions": [
       {
         "question": "Will any fingerprint or face device work?",
-        "answer": "Only if the model, firmware, and connection method are supported. Check before buying."
+        "answer": "No. It must use the common protocol over TCP port 4370. Check before buying, then test one device first."
+      },
+      {
+        "question": "Does it cost extra?",
+        "answer": "No. The sync tool is part of the free, open-source app. You supply the devices and the office computer."
+      },
+      {
+        "question": "What if the internet goes down?",
+        "answer": "The sync tool sends the missed punches once it can reach your site again, as long as the device still holds them."
       }
     ],
     "related": [
@@ -284,6 +323,10 @@ export const addons = [
       "custom-integrations"
     ],
     "sources": [
+      {
+        "label": "Biometric attendance setup guide",
+        "url": "https://github.com/yarsa/nepal-compliance/blob/master/docs/biometric-attendance.md"
+      },
       {
         "label": "Frappe HR Employee Checkin documentation",
         "url": "https://docs.frappe.io/hr/employee-checkin"
