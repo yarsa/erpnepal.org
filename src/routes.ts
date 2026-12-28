@@ -43,7 +43,7 @@ const short: Record<string, string> = {
   'features/invoicing': 'Nepal Invoicing and Billing for ERPNext',
   'features/nepali-dates': 'Bikram Sambat (BS) Dates for ERPNext',
   'features/payroll': 'Nepal Payroll for ERPNext and Frappe HR',
-  'addons/attendance-devices': 'Attendance Devices for Frappe HR',
+  'addons/attendance-devices': 'Biometric Attendance for Frappe HR',
   'addons/corporatepay': 'CORPORATEPAY Integration for ERPNext',
   'addons/custom-integrations': 'Custom ERPNext Integrations for Nepal',
   'addons/ecommerce': 'Ecommerce Integration for ERPNext in Nepal',

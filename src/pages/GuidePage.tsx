@@ -122,7 +122,12 @@ export default function GuidePage({ slug }: { slug: string }) {
           ))}
 
           <QaList id="questions" title={ui.guide.questions} items={guide.questions} />
-          <SourceList id="sources" title={ui.guide.sources} note={ui.guide.sourcesNote} sources={guide.sources} />
+          <SourceList
+            id="sources"
+            title={ui.guide.sources}
+            note={`${ui.guide.sourcesNote} ${formatDate(guide.reviewed)}.`}
+            sources={guide.sources}
+          />
           <LinkList title={ui.guide.related} items={related} />
           <LinkList title={ui.guide.projectPages} items={projectPages} />
         </article>

@@ -52,6 +52,7 @@ export default {
         points: [
           'User activity and SQL query logs.',
           'Sales cancellation register.',
+          'See who can open each report and page.',
         ],
         link: '/features/audit-and-reports/',
       },
@@ -87,6 +88,7 @@ export default {
         points: [
           'Attendance, leave and holidays on Nepali dates.',
           'Sick and home leave from days worked.',
+          'Biometric punches become attendance automatically.',
         ],
         link: '/features/hr-and-leave/',
       },
@@ -228,6 +230,7 @@ export default {
       { group: 'accounting', rule: 'IRD CBMS Sync', status: 'supported' },
       { group: 'accounting', rule: 'Sales cancellation register', status: 'supported' },
       { group: 'accounting', rule: 'SQL query audit logs', status: 'supported' },
+      { group: 'accounting', rule: 'Roles & Permission Viewer', status: 'supported' },
       { group: 'vat', rule: 'Audit trail report', status: 'supported' },
       { group: 'vat', rule: 'Sales & returns VAT register', status: 'supported' },
       { group: 'vat', rule: 'Purchase & returns VAT register', status: 'supported' },
@@ -244,8 +247,8 @@ export default {
       { group: 'payroll', rule: 'CIT, insurance & other contributions', status: 'supported' },
       { group: 'payroll', rule: 'Employee\'s Provident Fund (EPF)', status: 'supported' },
       { group: 'payroll', rule: 'Social Security Fund (SSF)', status: 'supported' },
+      { group: 'payroll', rule: 'Biometric attendance', status: 'supported' },
       { group: 'next', rule: 'Employee self-service (Nepal HRMS)', status: 'beta' },
-      { group: 'next', rule: 'Biometric attendance', status: 'progress' },
     ],
   },
   openSource: {

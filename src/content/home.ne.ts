@@ -53,6 +53,7 @@ export default {
         points: [
           'कसले के गर्‍यो, त्यसको लग र SQL क्वेरी लग।',
           'क्यान्सिल भएका बिक्री बिलको खाता।',
+          'कुन रिपोर्ट र पेज कसले खोल्न सक्छ, हेर्न मिल्छ।',
         ],
         link: '/features/audit-and-reports/',
       },
@@ -88,6 +89,7 @@ export default {
         points: [
           'हाजिरी, बिदा र सार्वजनिक बिदा, सबै नेपाली मितिमा।',
           'काम गरेको दिनअनुसार बिरामी र घर बिदाको हिसाब।',
+          'बायोमेट्रिक मेसिनको पन्चबाट हाजिरी आफैँ बन्छ।',
         ],
         link: '/features/hr-and-leave/',
       },
@@ -229,6 +231,7 @@ export default {
       { group: 'accounting', rule: 'IRD CBMS सिंक', status: 'supported' },
       { group: 'accounting', rule: 'बिक्री क्यान्सिल खाता', status: 'supported' },
       { group: 'accounting', rule: 'SQL क्वेरी अडिट लग', status: 'supported' },
+      { group: 'accounting', rule: 'भूमिका र अनुमति (Permission Viewer)', status: 'supported' },
       { group: 'vat', rule: 'अडिट ट्रेल रिपोर्ट', status: 'supported' },
       { group: 'vat', rule: 'बिक्री र फिर्ता भ्याट खाता', status: 'supported' },
       { group: 'vat', rule: 'खरिद र फिर्ता भ्याट खाता', status: 'supported' },
@@ -245,8 +248,8 @@ export default {
       { group: 'payroll', rule: 'CIT, बिमा र अन्य योगदान', status: 'supported' },
       { group: 'payroll', rule: 'सञ्चय कोष (EPF)', status: 'supported' },
       { group: 'payroll', rule: 'सामाजिक सुरक्षा कोष (SSF)', status: 'supported' },
+      { group: 'payroll', rule: 'बायोमेट्रिक हाजिरी', status: 'supported' },
       { group: 'next', rule: 'कर्मचारी सेल्फ-सर्भिस (Nepal HRMS)', status: 'beta' },
-      { group: 'next', rule: 'बायोमेट्रिक हाजिरी', status: 'progress' },
     ],
   },
   openSource: {

@@ -223,8 +223,8 @@ export const features = [
     "slug": "hr-and-leave",
     "shortTitle": "Employee records and leave",
     "title": "Nepal employee records and leave for Frappe HR",
-    "description": "Employee records, sick and home leave allocation, and Nepali attendance and holiday dates for ERPNext and Frappe HR.",
-    "intro": "Employee fields, sick and home leave, and Nepali dates in Frappe HR.",
+    "description": "Employee records, biometric attendance, sick and home leave, and Nepali holiday dates for ERPNext and Frappe HR.",
+    "intro": "Employee fields, biometric attendance, sick and home leave, and Nepali dates in Frappe HR.",
     "audience": "For HR staff and administrators.",
     "sections": [
       {
@@ -244,6 +244,15 @@ export const features = [
           "Monthly allocation on the Bikram Sambat calendar.",
           "Maximum allowance checks."
         ]
+      },
+      {
+        "heading": "Biometric attendance",
+        "body": "A sync tool on an office computer sends device punches to your site every minute. Each punch becomes an Employee Checkin, and Auto Attendance turns check-ins into attendance.",
+        "items": [
+          "Works with devices on the common protocol over TCP port 4370.",
+          "Repeat punches are caught and failed ones can be retried.",
+          "HR Managers are alerted when a device stops syncing."
+        ]
       }
     ],
     "questions": [
@@ -253,7 +262,7 @@ export const features = [
       },
       {
         "question": "Can I connect a fingerprint device?",
-        "answer": "Biometric support is planned; each device model needs its own check."
+        "answer": "Yes, if it uses the common protocol over TCP port 4370. The setup guide covers the device, the site and the sync tool."
       }
     ],
     "related": [
@@ -265,6 +274,10 @@ export const features = [
       {
         "label": "Nepal Compliance technical documentation",
         "url": "https://github.com/yarsa/nepal-compliance#key-features"
+      },
+      {
+        "label": "Biometric attendance setup guide",
+        "url": "https://github.com/yarsa/nepal-compliance/blob/master/docs/biometric-attendance.md"
       },
       {
         "label": "Monthly Nepali-calendar leave allocation",
@@ -301,6 +314,15 @@ export const features = [
           "Old and new field values with times.",
           "Materialized Report for sales and purchases."
         ]
+      },
+      {
+        "heading": "Check who has access",
+        "body": "The Permission Viewer page shows System Managers who can open each report, page, workspace and chart.",
+        "items": [
+          "One user's roles, rights, reports and shared documents in one place.",
+          "Two users compared side by side.",
+          "Server methods the app exposes, and which ones guests can call."
+        ]
       }
     ],
     "questions": [
@@ -326,6 +348,10 @@ export const features = [
       {
         "label": "Audit Trail report",
         "url": "https://github.com/yarsa/nepal-compliance/blob/master/nepal_compliance/nepal_compliance/report/audit_trail/audit_trail.py"
+      },
+      {
+        "label": "Roles and Permission Viewer",
+        "url": "https://github.com/yarsa/nepal-compliance#roles--permission-viewer"
       },
       {
         "label": "Audit Log technical reference",
