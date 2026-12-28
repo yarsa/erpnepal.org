@@ -12,6 +12,8 @@ From [yarsa/nepal-compliance](https://github.com/yarsa/nepal-compliance), licens
 | `public/assets/favicon.svg` | `nepal_compliance/public/icon/app-icon.svg`, copied on 2026-09-27, unmodified |
 | `public/assets/favicon.png` | 96 × 96 raster rendering of the same app icon |
 | `public/assets/nepal-compliance/biometric-settings.png` | Screenshot with sample data, `docs/images/biometric-settings.png` at commit `f3b7be159348c58ac578dc1b1fade09f1eae719c`, unmodified |
+| `public/assets/nepal-compliance/punch-logs.png` | Screenshot with sample data, `docs/images/punch-logs.png` at commit `f3b7be159348c58ac578dc1b1fade09f1eae719c`, unmodified |
+| `public/assets/nepal-compliance/biometric-onboarding.png` | Screenshot with sample data, `docs/images/biometric-onboarding.png` at commit `d7553026f35d04754271fb604bb6c21303031961`, unmodified |
 
 ## Nepal HRMS assets
 

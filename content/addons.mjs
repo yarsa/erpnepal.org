@@ -261,7 +261,14 @@ export const addons = [
           "Each punch becomes an Employee Checkin.",
           "Auto Attendance turns check-ins into attendance for each shift.",
           "Punches sent twice are ignored, so check-ins are never doubled."
-        ]
+        ],
+        "image": {
+          "src": "/assets/nepal-compliance/punch-logs.png",
+          "alt": "Attendance Device Log list with punches from two offices, each marked Processed or Duplicate",
+          "caption": "Punch Logs, sample data",
+          "width": 1600,
+          "height": 1000
+        }
       },
       {
         "heading": "What you need",
@@ -271,7 +278,14 @@ export const addons = [
           "An Ubuntu or Debian computer on the same network.",
           "Each employee's device user ID set on their Employee record.",
           "Shift types with Auto Attendance turned on."
-        ]
+        ],
+        "image": {
+          "src": "/assets/nepal-compliance/biometric-onboarding.png",
+          "alt": "Set Up Biometric Attendance card with six steps, from turning it on to receiving the first punch",
+          "caption": "Setup card on the Nepal Compliance workspace, sample data",
+          "width": 1600,
+          "height": 1000
+        }
       },
       {
         "heading": "Keep an eye on it",
