@@ -280,7 +280,14 @@ export const addons = [
           "HR Managers are alerted when a device stops syncing, after 60 minutes by default.",
           "Punches from unknown users wait until you map them.",
           "Failed punches show the reason and can be retried."
-        ]
+        ],
+        "image": {
+          "src": "/assets/nepal-compliance/biometric-settings.png",
+          "alt": "Biometric Settings with two devices syncing, and counts for connection errors, unmapped punches and failed punches",
+          "caption": "Biometric Settings, sample data",
+          "width": 1600,
+          "height": 1000
+        }
       }
     ],
     "questions": [

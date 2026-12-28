@@ -1,8 +1,10 @@
+import { Fragment } from 'react'
 import { Breadcrumbs } from '../components/page/Breadcrumbs'
 import { LinkList } from '../components/page/LinkList'
 import { NextStep } from '../components/page/NextStep'
 import { PageIntro } from '../components/page/PageIntro'
 import { bodyText, QaList, Section, SourceList } from '../components/page/Section'
+import { ShotFigure } from '../components/page/ShotFigure'
 import { SideNav } from '../components/page/SideNav'
 import { useStrings } from '../lib/i18n'
 import { addons } from '../lib/site'
@@ -40,9 +42,16 @@ export default function AddonPage({ slug }: { slug: string }) {
             forLabel={ui.forLabel}
           />
           {addon.sections.map((s, i) => (
-            <Section key={s.heading} id={`section-${i + 1}`} heading={s.heading} items={s.items}>
-              <p className={bodyText}>{s.body}</p>
-            </Section>
+            <Fragment key={s.heading}>
+              <Section id={`section-${i + 1}`} heading={s.heading} items={s.items}>
+                <p className={bodyText}>{s.body}</p>
+              </Section>
+              {'image' in s && s.image && (
+                <ShotFigure src={s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} className="mt-8 mb-0">
+                  {s.image.caption}
+                </ShotFigure>
+              )}
+            </Fragment>
           ))}
           <QaList id="questions" title={ui.addon.questions} items={addon.questions} />
           <SourceList title={ui.addon.references} note={ui.addon.referencesNote} sources={addon.sources} />
