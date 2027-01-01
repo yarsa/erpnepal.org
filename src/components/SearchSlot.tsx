@@ -45,7 +45,7 @@ export function SearchSlot({ className }: { className?: string }) {
           setOpen(true)
         }}
         className={cn(
-          'inline-flex size-8 items-center justify-center gap-2 rounded-lg text-fg-2 text-sm transition-colors hover:bg-muted hover:text-fg lg:w-64 lg:justify-start xl:w-48 lg:border lg:border-line-strong lg:bg-surface lg:px-2.5 lg:hover:border-fg/30 lg:hover:bg-surface',
+          'inline-flex size-8 items-center justify-center gap-2 rounded-lg text-fg-2 text-sm transition-colors hover:bg-muted hover:text-fg lg:w-64 lg:justify-start xl:w-44 lg:border lg:border-line-strong lg:bg-surface lg:px-2.5 lg:hover:border-fg/30 lg:hover:bg-surface',
           className,
         )}
       >
