@@ -1,9 +1,6 @@
 import { Tabs } from '@base-ui/react/tabs'
-import { Toggle } from '@base-ui/react/toggle'
-import { ToggleGroup } from '@base-ui/react/toggle-group'
 import { IconArrowRight } from '@tabler/icons-react'
 import { type PointerEvent, useEffect, useRef, useState } from 'react'
-import { type Calendar, useCalendar } from '../lib/calendar'
 import { useFeatureTab } from '../lib/featureTab'
 import { useStrings } from '../lib/i18n'
 import { ContentIcon } from '../lib/icons'
@@ -18,12 +15,8 @@ import { CheckDot } from './ui/check'
 export const chip =
   'inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-fg/40 border-dashed bg-surface px-3 font-semibold text-fg-2 text-sm transition-colors hover:border-fg/70 hover:text-fg focus-visible:border-fg focus-visible:border-solid focus-visible:text-fg data-active:border-inverse data-active:border-solid data-active:bg-inverse data-active:text-on-inverse'
 
-const segment =
-  'min-w-16 rounded-md px-4 py-1.5 text-center text-sm text-fg-3 transition-colors hover:text-fg data-pressed:bg-surface data-pressed:font-medium data-pressed:text-fg data-pressed:shadow-sm'
-
 function DemoPanel({ value }: { value: string }) {
   const { t } = useStrings()
-  const { calendar } = useCalendar()
   const d = t.dates
   const cards: Record<string, Records> = t.demo.cards
   if (cards[value]) return <RecordCard records={cards[value]} />
@@ -49,7 +42,7 @@ function DemoPanel({ value }: { value: string }) {
         <div className="p-6">
           <p className="text-fg-4 text-sm">{t.demo.leave.heading}</p>
           <p className="mt-1 font-medium text-fg text-lg">
-            {t.demo.leave.fiscalYear} {d.fiscalStart[calendar]}
+            {t.demo.leave.fiscalYear} {d.fiscalStart}
           </p>
           <div className="mt-5 overflow-hidden rounded-lg border border-line">
             <table className="w-full text-sm">
@@ -147,7 +140,7 @@ function DemoPanel({ value }: { value: string }) {
                     <th scope="row" className="px-3 py-2.5 text-left font-normal">
                       <span className="block font-medium text-fg tabular-nums">{row.doc}</span>
                       <span className="block text-fg-4 text-xs">
-                        {row.type} · {d.invoice[calendar]}
+                        {row.type} · {d.invoice}
                       </span>
                     </th>
                     <td className="px-3 py-2.5 text-right">
@@ -189,7 +182,7 @@ function DemoPanel({ value }: { value: string }) {
                     <th scope="row" className="px-3 py-2.5 text-left font-normal">
                       <span className="block truncate font-medium text-fg tabular-nums">{row.doc}</span>
                       <span className="block truncate text-fg-4 text-xs">
-                        {d.invoice[calendar]} · {row.user}
+                        {d.invoice} · {row.user}
                       </span>
                     </th>
                     <td className="px-3 py-2.5 text-right">
@@ -245,7 +238,6 @@ function useAutoSwitch(tabs: string[], active: string, select: (tab: string) => 
 
 export function FeatureExplorer() {
   const { t } = useStrings()
-  const { calendar, setCalendar } = useCalendar()
   const f = t.features
   const { active, select } = useFeatureTab()
   const { ref, stop, hold } = useAutoSwitch(
@@ -270,34 +262,14 @@ export function FeatureExplorer() {
           }}
           className="mt-8"
         >
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <Tabs.List aria-label={f.tabsLabel} className="flex flex-wrap gap-2">
-              {f.tabs.map((tab) => (
-                <Tabs.Tab key={tab.value} value={tab.value} className={chip}>
-                  <ContentIcon name={tab.icon} className="size-4" />
-                  {tab.label}
-                </Tabs.Tab>
-              ))}
-            </Tabs.List>
-            <div className="flex items-center gap-3">
-              <span className="text-fg-3 text-sm" id="calendar-label">
-                {f.dateLabel}
-              </span>
-              <ToggleGroup
-                value={[calendar]}
-                onValueChange={(v) => v[0] && setCalendar(v[0] as Calendar)}
-                aria-labelledby="calendar-label"
-                className="flex rounded-lg bg-muted p-0.5"
-              >
-                <Toggle value="bs" className={segment}>
-                  {f.calendar.bs}
-                </Toggle>
-                <Toggle value="ad" className={segment}>
-                  {f.calendar.ad}
-                </Toggle>
-              </ToggleGroup>
-            </div>
-          </div>
+          <Tabs.List aria-label={f.tabsLabel} className="flex flex-wrap gap-2">
+            {f.tabs.map((tab) => (
+              <Tabs.Tab key={tab.value} value={tab.value} className={chip}>
+                <ContentIcon name={tab.icon} className="size-4" />
+                {tab.label}
+              </Tabs.Tab>
+            ))}
+          </Tabs.List>
 
           {/* Every panel stays in the HTML (keepMounted), so search engines see all of them.
               They share one grid cell, so the page below never moves when the tab changes. */}

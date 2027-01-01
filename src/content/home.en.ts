@@ -2,9 +2,9 @@ import { installCommands, readme, repo } from './repo.ts'
 
 export default {
   dates: {
-    invoice: { bs: '20 Ashwin 2083', ad: '6 Oct 2026' },
-    fiscalStart: { bs: '1 Shrawan 2083', ad: '17 Jul 2026' },
-    slipPeriod: { bs: 'Ashwin 2083', ad: 'Sep–Oct 2026' },
+    invoice: '20 Ashwin 2083',
+    fiscalStart: '1 Shrawan 2083',
+    slipPeriod: 'Ashwin 2083',
   },
   hero: {
     eyebrow: '100% Free IRD Certified e-Billing Software',
@@ -18,16 +18,30 @@ export default {
   },
   proof: {
     label: 'Project facts',
-    stars: 'GitHub stars',
-    forks: 'Forks',
-    pulls: 'Docker pulls',
-    license: 'Licence',
-    contributors: 'Contributors',
+    people: '{n} contributors',
+    stars: '{n} stars',
+    forks: '{n} forks',
+    releases: '{n} releases',
+    pulls: '{n} downloads from Docker',
+    and: ' and ',
+    end: '.',
+    invite: 'Anyone can read the code, report a problem or add their own. You can too.',
+    contributors: 'See who has written the code',
+    conduct: 'Code of Conduct',
+    security: 'Security policy',
+    latest: 'Latest',
+    today: 'today',
+    // One, then many.
+    ago: {
+      day: ['{n} day ago', '{n} days ago'],
+      week: ['{n} week ago', '{n} weeks ago'],
+      month: ['{n} month ago', '{n} months ago'],
+      year: ['{n} year ago', '{n} years ago'],
+    },
+    star: 'Star on GitHub',
   },
   features: {
     title: 'How it works',
-    dateLabel: 'Dates',
-    calendar: { bs: 'BS', ad: 'AD' },
     tabsLabel: 'Feature',
     tabs: [
       {

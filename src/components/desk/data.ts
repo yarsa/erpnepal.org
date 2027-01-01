@@ -1,4 +1,4 @@
-import type { Calendar } from '../../lib/calendar'
+import type { Calendar } from './context'
 
 // Demo data for one company and one month, Ashwin 2083. Every screen reads it, so the totals agree.
 // The other records are in records.ts.

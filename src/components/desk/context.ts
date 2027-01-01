@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
-import type { Calendar } from '../../lib/calendar'
 import type { FeatureKey } from './data'
 
+export type Calendar = 'bs' | 'ad'
 export type View = 'document' | 'table'
 
 export type Desk = {

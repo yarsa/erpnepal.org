@@ -1,8 +1,7 @@
 import { IconInfoCircle } from '@tabler/icons-react'
 import { type Ref, useEffect, useState } from 'react'
-import { useCalendar } from '../../lib/calendar'
 import { useStrings } from '../../lib/i18n'
-import { type Desk, DeskContext, type View } from './context'
+import { type Calendar, type Desk, DeskContext, type View } from './context'
 import { DeskScreen } from './DeskScreen'
 import type { FeatureKey } from './data'
 
@@ -20,7 +19,7 @@ export function DeskPanel({
   ref: Ref<HTMLDivElement>
 }) {
   const { t } = useStrings()
-  const { calendar, setCalendar } = useCalendar()
+  const [calendar, setCalendar] = useState<Calendar>('bs')
   const [at, setAt] = useState<Record<FeatureKey, number>>({
     accounting: 0,
     analytics: 0,
