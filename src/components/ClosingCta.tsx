@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { cn } from '../lib/cn'
 import { useStrings } from '../lib/i18n'
 import { LinkButton } from './ui/button'
+import { ValleyClock } from './ValleyClock'
 
 const layers = ['range', 'birds', 'hills', 'water', 'town', 'flags']
 // Hidden below sm and lazy, so phones don't download the drawing.
@@ -12,6 +13,7 @@ export function ClosingCta() {
   const { t } = useStrings()
   const [still, setStill] = useState(false)
   const { title, action } = t.closing
+  const drawing = cn('inset-x-0 w-full', still ? 'sm:block' : 'sm:motion-reduce:block')
   return (
     <section
       id="closing"
@@ -36,6 +38,7 @@ export function ClosingCta() {
             className={cn(art, 'valley-layer max-w-none sm:motion-safe:block')}
           />
         ))}
+      {!still && <ValleyClock viewBox="-60 0 1560 550" className={cn(art, 'valley-layer max-w-none sm:motion-safe:block')} />}
       {/* One static drawing, for reduced motion or if a layer fails to load. */}
       <img
         src="/assets/art/kathmandu-valley.svg"
@@ -44,8 +47,9 @@ export function ClosingCta() {
         height={520}
         loading="lazy"
         decoding="async"
-        className={cn(art, 'inset-x-0 w-full', still ? 'sm:block' : 'sm:motion-reduce:block')}
+        className={cn(art, drawing)}
       />
+      <ValleyClock viewBox="0 0 1440 520" className={cn(art, drawing)} />
       <div className="relative">
         <h2 id="closing-title" className="heading text-4xl md:text-5xl">
           {title}
