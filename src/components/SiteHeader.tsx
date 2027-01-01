@@ -1,6 +1,6 @@
 import { IconBrandGithub, IconMoon, IconStar, IconSun } from '@tabler/icons-react'
 import { useEffect, useState } from 'react'
-import { repo } from '../content/home.en.ts'
+import { repo } from '../content/repo.ts'
 import { cn } from '../lib/cn'
 import { homePath, useStrings } from '../lib/i18n'
 import { compact, useStats } from '../lib/stats'
@@ -33,7 +33,7 @@ export function SiteHeader({ path }: { path: string }) {
   const stats = useStats()
   const stars = stats.stars != null ? compact.format(stats.stars) : null
 
-  // Transparent at the top so it blends with the hero; solid once scrolled.
+  // Transparent at the top so it blends with the hero; a floating card once scrolled.
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -44,32 +44,52 @@ export function SiteHeader({ path }: { path: string }) {
 
   // Only the homepage has a Nepali version; elsewhere नेपाली is shown disabled with a hint.
   const isHome = path === '' || path === 'ne/'
+  const isGuide = path.startsWith('guides/') && path !== 'guides/'
   const isCurrent = (href: string) => path.startsWith(href.replace(/^\//, ''))
   const pill = (active: boolean) =>
-    cn('rounded-full px-2.5 py-1', active ? 'bg-surface text-fg shadow-sm' : 'text-fg-3 transition-colors hover:text-fg')
+    cn(
+      'rounded-full px-2.5 py-1',
+      active ? 'bg-surface font-medium text-fg shadow-sm' : 'font-medium text-fg-2 transition-colors hover:text-fg',
+    )
 
   return (
-    <header
-      className={cn(
-        'sticky top-0 z-30 border-b transition-colors duration-200',
-        scrolled ? 'border-line bg-page/90 backdrop-blur' : 'border-transparent bg-transparent',
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 max-[359px]:gap-1.5 max-[359px]:px-3 sm:gap-4 sm:px-5 md:gap-8 md:px-8 xl:gap-7">
+    <header className="sticky top-0 z-30">
+      <div
+        className={cn(
+          'relative isolate mx-auto flex h-16 max-w-6xl transition-transform duration-400',
+          scrolled && 'translate-y-1',
+          'items-center gap-2 px-4 max-[359px]:gap-1.5 max-[359px]:px-3 sm:gap-4 sm:px-5 md:gap-8 md:px-8 xl:gap-7',
+        )}
+      >
+        <span
+          aria-hidden="true"
+          className={cn(
+            '-z-10 absolute inset-x-2 inset-y-1 rounded-2xl border border-line-strong bg-surface shadow-md transition-[opacity,scale] duration-400 xl:inset-x-3',
+            scrolled ? 'scale-100 opacity-100' : 'pointer-events-none opacity-0 xl:scale-x-105',
+          )}
+        >
+          {isGuide && <span className="read-progress" />}
+        </span>
         <a
           href={homePath[locale]}
-          className="flex min-w-0 items-center gap-2 font-semibold text-base text-fg max-[359px]:gap-1.5 max-[359px]:text-sm sm:gap-2.5 sm:text-lg xl:shrink-0"
+          className="flex min-w-0 items-center gap-2 font-bold text-fg text-lg max-[374px]:gap-1.5 max-[374px]:text-base max-[339px]:text-sm max-[339px]:tracking-tight sm:gap-2.5 sm:text-xl xl:shrink-0"
         >
-          <img src="/assets/nepal-compliance.svg" width="28" height="28" alt="" className="shrink-0 dark:invert" />
+          <img
+            src="/assets/nepal-compliance.svg"
+            width="34"
+            height="34"
+            alt=""
+            className="size-[30px] shrink-0 sm:size-[34px] dark:invert"
+          />
           <span className="truncate">Nepal Compliance</span>
         </a>
 
         {/* The full nav needs ~1040 px beside the controls, so it starts at xl. */}
-        <nav aria-label={ui.a11y.main} className="hidden h-full items-stretch gap-6 xl:flex">
+        <nav aria-label={ui.a11y.main} className="hidden h-11 items-stretch gap-6 xl:flex">
           {ui.nav.map((item) => {
             const className = cn(
-              '-mb-px flex items-center whitespace-nowrap border-b-2 text-sm transition-colors hover:text-fg',
-              isCurrent(item.href) ? 'border-fg font-medium text-fg' : 'border-transparent text-fg-3',
+              '-mb-px flex items-center whitespace-nowrap border-b-2 text-[15px] transition-colors hover:text-fg',
+              isCurrent(item.href) ? 'border-fg font-semibold text-fg' : 'border-transparent font-medium text-fg-2',
             )
             return item.href === '/features/' ? (
               <FeaturesMenu key={item.href} label={item.label} className={className} />
@@ -90,7 +110,7 @@ export function SiteHeader({ path }: { path: string }) {
                   {t.language[l]}
                 </span>
               ) : isHome || l === 'en' ? (
-                <a key={l} href={homePath[l]} lang={l} hrefLang={l} className={pill(false)}>
+                <a key={l} href={homePath[l]} lang={l} hrefLang={l} aria-label={l === 'ne' ? 'नेपाली' : 'English'} className={pill(false)}>
                   {t.language[l]}
                 </a>
               ) : (
