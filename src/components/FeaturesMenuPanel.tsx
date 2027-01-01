@@ -2,6 +2,7 @@ import { IconArrowRight } from '@tabler/icons-react'
 import { features } from '../../content/features.mjs'
 import { useStrings } from '../lib/i18n'
 import { ContentIcon } from '../lib/icons'
+import { menuIcon, menuTile } from './NavMenu'
 import { Badge } from './ui/badge'
 
 const icons: Record<string, string> = {
@@ -15,8 +16,6 @@ const icons: Record<string, string> = {
 }
 const fresh = new Set(['cbms'])
 
-const tile = 'group flex gap-3 rounded-xl p-3 transition-colors hover:bg-subtle focus-visible:bg-subtle focus-visible:outline-none'
-
 export default function FeaturesMenuPanel() {
   const { ui } = useStrings()
   const m = ui.featuresMenu
@@ -24,8 +23,8 @@ export default function FeaturesMenuPanel() {
     <ul className="grid w-[40rem] grid-cols-2 gap-1 p-2">
       {features.map((f) => (
         <li key={f.slug}>
-          <a href={`/features/${f.slug}/`} className={tile}>
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-fg-2 transition-colors group-hover:bg-inverse group-hover:text-on-inverse">
+          <a href={`/features/${f.slug}/`} className={menuTile}>
+            <span className={menuIcon}>
               <ContentIcon name={icons[f.slug] ?? 'lucide-package'} className="size-4" />
             </span>
             <span className="min-w-0">
@@ -43,7 +42,7 @@ export default function FeaturesMenuPanel() {
         </li>
       ))}
       <li>
-        <a href="/features/" className={`${tile} border border-line-strong border-dashed`}>
+        <a href="/features/" className={`${menuTile} border border-line-strong border-dashed`}>
           <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-line-strong text-fg-2">
             <IconArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </span>

@@ -9,13 +9,14 @@ import {
   IconShoppingBag,
   IconUsers,
 } from '@tabler/icons-react'
-import { type CSSProperties, useState } from 'react'
+import { type CSSProperties, type ReactNode, useState } from 'react'
 import { cn } from '../../lib/cn'
 import { Draw, Spark } from './AnalyticsChart'
 import { BLUE, type Card, flagged, format, insight, layout, OVERVIEW, SECTIONS, viewOf } from './analytics'
 import { useDesk } from './context'
 import { DeskFrame } from './DeskFrame'
 import { COMPANY } from './data'
+import { CountUp, useGrow } from './grow'
 import { box, control } from './ui'
 
 const ICONS: Record<string, Icon> = {
@@ -48,18 +49,27 @@ function Change({ card }: { card: Card }) {
 
 function Kpi({ card, onClick }: { card: Card; onClick?: () => void }) {
   const Tag = onClick ? 'button' : 'div'
+  const { ref, grow, seen } = useGrow<HTMLDivElement & HTMLButtonElement>()
   return (
-    <Tag type={onClick && 'button'} onClick={onClick} className={cn(box, 'flex min-w-0 flex-col overflow-hidden text-left')}>
+    <Tag
+      ref={ref}
+      data-grow={grow}
+      type={onClick && 'button'}
+      onClick={onClick}
+      className={cn(box, 'flex min-w-0 flex-col overflow-hidden text-left')}
+    >
       <span className="block w-full p-3">
         <span className="flex items-center gap-1.5 text-[13px] text-fg-2">
           <span className="truncate">{card.label}</span>
           {card.tone && <span className="size-2 shrink-0 rounded-full" style={{ background: DOTS[card.tone] }} />}
         </span>
-        <span className="mt-1 block truncate font-semibold text-fg text-lg tabular-nums">{format(card.value, card.format)}</span>
+        <span className="mt-1 block truncate font-semibold text-fg text-lg tabular-nums">
+          <CountUp value={card.value} seen={seen} format={(n) => format(n, card.format)} />
+        </span>
         <Change card={card} />
         {card.format === 'percent' && (
           <span className="mt-2 block h-1 overflow-hidden rounded-full bg-muted">
-            <span className="block h-full" style={{ width: `${card.value}%`, background: BLUE }} />
+            <span className="chart-right block h-full" style={{ width: `${card.value}%`, background: BLUE }} />
           </span>
         )}
       </span>
@@ -73,8 +83,14 @@ function Important({ alerts, overview }: { alerts: typeof ALERTS; overview: bool
   const { demoOnly } = useDesk()
   if (!alerts.length) return null
   const columns = [
-    { title: 'Urgent', hint: 'Fix now', color: DOTS.red, tone: bad, items: alerts },
-    { title: 'Warning', hint: 'Check soon', color: DOTS.orange, tone: 'text-orange-700 dark:text-orange-300', items: [] },
+    { title: 'Urgent', hint: 'Fix now', color: DOTS.red, tone: bad, items: alerts.filter((a) => a.card.tone === 'red') },
+    {
+      title: 'Warning',
+      hint: 'Check soon',
+      color: DOTS.orange,
+      tone: 'text-orange-700 dark:text-orange-300',
+      items: alerts.filter((a) => a.card.tone === 'orange'),
+    },
   ]
   return (
     <section>
@@ -90,24 +106,28 @@ function Important({ alerts, overview }: { alerts: typeof ALERTS; overview: bool
               {col.items.length}
               <span className="ml-auto">{col.hint}</span>
             </p>
-            {col.items.map(({ card, section }) => {
-              const I = ICONS[section]
-              return (
-                <button
-                  key={card.label}
-                  type="button"
-                  onClick={demoOnly}
-                  className="rounded-lg bg-muted px-3 py-2 text-left text-[13px] transition-colors hover:bg-line-strong"
-                >
-                  <span className="flex items-center gap-1.5 text-fg-2">
-                    <I className="size-3.5" aria-hidden="true" />
-                    {overview ? section : card.note}
-                  </span>
-                  <span className="mt-1 block font-semibold text-fg text-lg tabular-nums">{format(card.value, card.format)}</span>
-                  <span className="text-fg">{overview ? `${card.label} · ${card.note}` : card.label}</span>
-                </button>
-              )
-            })}
+            {col.items.length > 0 && (
+              <div className="grid gap-2 @min-[480px]:grid-cols-2">
+                {col.items.map(({ card, section }) => {
+                  const I = ICONS[section]
+                  return (
+                    <button
+                      key={card.label}
+                      type="button"
+                      onClick={demoOnly}
+                      className="min-w-0 rounded-lg bg-muted px-3 py-2 text-left text-[13px] transition-colors hover:bg-line-strong"
+                    >
+                      <span className="flex items-center gap-1.5 text-fg-2">
+                        <I className="size-3.5 shrink-0" aria-hidden="true" />
+                        <span className="truncate">{overview ? section : card.note}</span>
+                      </span>
+                      <span className="mt-1 block font-semibold text-fg text-lg tabular-nums">{format(card.value, card.format)}</span>
+                      <span className="block truncate text-fg">{overview ? `${card.label} · ${card.note}` : card.label}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
             {!col.items.length && (
               <p className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-muted py-6 text-[13px] text-fg-2">
                 <IconCheck className="size-4" aria-hidden="true" /> All clear
@@ -120,6 +140,16 @@ function Important({ alerts, overview }: { alerts: typeof ALERTS; overview: bool
   )
 }
 
+/** One chart. It draws when it comes into view. */
+function Panel({ className, children }: { className?: string; children: ReactNode }) {
+  const { ref, grow } = useGrow<HTMLElement>()
+  return (
+    <section ref={ref} data-grow={grow} className={className}>
+      {children}
+    </section>
+  )
+}
+
 /** The Analytics page: an overview and six sections, as in the app. */
 export default function DeskAnalytics() {
   const [open, setOpen] = useState('Overview')
@@ -127,7 +157,7 @@ export default function DeskAnalytics() {
   const view = section ? viewOf(section) : null
   const alerts = section ? ALERTS.filter((a) => a.section === open) : ALERTS
   return (
-    <DeskFrame module="Nepal Compliance" trail={['Analytics']} title={section ? open : 'Analytics'} actions={['refresh']}>
+    <DeskFrame module="Nepal Compliance" trail={['Analytics']} title={section ? open : 'Analytics'} actions={['Refresh']}>
       <div className="flex flex-wrap gap-1">
         {['Overview', ...SECTIONS.map((s) => s.title)].map((name) => {
           const I = ICONS[name]
@@ -169,14 +199,14 @@ export default function DeskAnalytics() {
         <Important alerts={alerts} overview={!section} />
         <div className="grid gap-3 @min-[640px]:grid-cols-3">
           {layout(view?.widgets ?? OVERVIEW.widgets).map(({ widget, span }) => (
-            <section
+            <Panel
               key={widget.title}
               className={cn(box, 'min-w-0 p-4', span === 2 && '@min-[640px]:col-span-2', span === 3 && '@min-[640px]:col-span-3')}
             >
               <p className="truncate font-medium text-fg text-sm">{widget.title}</p>
               <p className="mt-0.5 mb-3 truncate text-[13px] text-fg-3">{insight(widget)}</p>
               <Draw widget={widget} />
-            </section>
+            </Panel>
           ))}
         </div>
       </div>

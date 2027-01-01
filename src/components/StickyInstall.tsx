@@ -32,6 +32,7 @@ export function StickyInstall() {
         'fixed inset-x-0 bottom-0 z-40 border-line border-t bg-surface/90 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur transition-[translate,opacity] duration-300 sm:hidden',
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-full opacity-0',
       )}
+      data-install-bar={show || undefined}
       inert={!show}
     >
       <LinkButton href="#get-started" variant="solid" size="lg" className="w-full justify-center">

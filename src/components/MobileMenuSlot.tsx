@@ -10,9 +10,9 @@ import { buttonVariants } from './ui/button'
 // waits for the click so a press never lands on a button that is being replaced.
 const loadMenu = () => import('./MobileMenu')
 const MobileMenu = lazy(loadMenu)
-const trigger = cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'xl:hidden')
+const trigger = cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'lg:hidden')
 
-export function MobileMenuSlot({ toggleTheme, showLanguage }: { toggleTheme: () => void; showLanguage: boolean }) {
+export function MobileMenuSlot({ showLanguage }: { showLanguage: boolean }) {
   const { ui } = useStrings()
   const [active, setActive] = useState(false)
   const viaKeyboard = useRef(false)
@@ -40,7 +40,7 @@ export function MobileMenuSlot({ toggleTheme, showLanguage }: { toggleTheme: () 
   if (!active) return placeholder
   return (
     <Suspense fallback={placeholder}>
-      <MobileMenu className={trigger} focusTrigger={viaKeyboard.current} toggleTheme={toggleTheme} showLanguage={showLanguage} />
+      <MobileMenu className={trigger} focusTrigger={viaKeyboard.current} showLanguage={showLanguage} />
     </Suspense>
   )
 }

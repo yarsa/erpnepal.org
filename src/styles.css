@@ -233,6 +233,21 @@ body {
   animation: panel-in var(--default-transition-duration) var(--ease-out);
 }
 
+/* "How it works" panels lie on top of each other, so the section keeps the height of the tallest. */
+.feature-panel {
+  grid-area: 1 / 1;
+  animation: panel-in 300ms var(--ease-out);
+}
+/* In the base layer because its [hidden] rule is !important, which only the same layer can beat. */
+@layer base {
+  .feature-panel[hidden] {
+    /* biome-ignore lint/complexity/noImportantStyles: see above */
+    display: grid !important;
+    visibility: hidden;
+    animation: none;
+  }
+}
+
 /* A soft highlight that travels along a rounded outline, left to right. The mask
    keeps it to the 1 px border ring, so the label inside never shimmers. */
 @utility outline-sweep {
@@ -303,8 +318,140 @@ body {
   }
 }
 
-/* !important is deliberate: reduced motion must beat every component's own timing. */
+/* Compliance roadmap: the line draws from stage to stage, and each stage follows it in.
+   ComplianceMap.tsx sets data-draw, --at (the stage's turn) and --row (the rule's place in its list). */
+[data-draw] {
+  --turn: calc(var(--at, 0) * 770ms);
+
+  & .road-title {
+    animation: road-fade 500ms var(--turn) backwards;
+  }
+  & .road-node {
+    animation: road-pop 500ms var(--turn) var(--ease-out) backwards;
+  }
+  & .road-track {
+    animation: road-draw 770ms calc(var(--turn) + 130ms) linear backwards;
+  }
+  & .road-card {
+    animation: road-rise 700ms calc(var(--turn) + 200ms) var(--ease-out) backwards;
+  }
+  & .road-tick {
+    animation: road-pop 400ms calc(var(--turn) + 480ms + var(--row) * 100ms) var(--ease-out) backwards;
+  }
+  & .road-bar {
+    animation: road-draw 3600ms cubic-bezier(0.3, 0.6, 0.4, 1) backwards;
+  }
+}
+
+[data-draw="wait"] [class*="road-"] {
+  animation-play-state: paused;
+}
+
+@media print {
+  [data-draw] [class*="road-"] {
+    animation: none;
+  }
+}
+
+@keyframes road-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes road-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes road-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes road-draw {
+  from {
+    clip-path: inset(-4px 100% -4px 0);
+  }
+  to {
+    clip-path: inset(-4px 0 -4px 0);
+  }
+}
+
+/* Charts in the demo draw once, when desk/grow.tsx sets data-grow to "run". --n staggers them. */
+[data-grow] {
+  & .chart-up {
+    transform-origin: bottom;
+    animation: chart-up 700ms calc(var(--n, 0) * 90ms) var(--ease-out) backwards;
+  }
+  & .chart-right {
+    transform-origin: left;
+    animation: chart-right 700ms calc(var(--n, 0) * 90ms) var(--ease-out) backwards;
+  }
+  & .chart-draw {
+    animation: road-draw 900ms cubic-bezier(0.3, 0.6, 0.4, 1) backwards;
+  }
+  & .chart-turn {
+    animation: chart-turn 900ms var(--ease-out) backwards;
+  }
+}
+
+[data-grow="wait"] [class*="chart-"] {
+  animation-play-state: paused;
+}
+
+@keyframes chart-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes chart-right {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes chart-turn {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+/* Theme switch: the new theme opens as a circle from the click. lib/theme.ts sets where it starts. */
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: theme-reveal 720ms cubic-bezier(0.4, 0.06, 0.18, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-origin, 50% 50%));
+  }
+  to {
+    clip-path: circle(145vmax at var(--theme-origin, 50% 50%));
+  }
+}
+
+/* !important is deliberate: reduced motion and the theme switch must beat every component's own timing. */
 /* biome-ignore-start lint/complexity/noImportantStyles: see above */
+[data-switching] *,
+[data-switching] *::before,
+[data-switching] *::after {
+  transition: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -5,7 +5,7 @@ import { useId, useMemo } from 'react'
 import { useStrings } from '../lib/i18n'
 import { addons, features, guides } from '../lib/site'
 
-// Loaded on first use (see SearchSlot), so the index and the dialog code stay
+// Loaded on first use (see SearchButton), so the index and the dialog code stay
 // out of every page's first download.
 
 interface Item {

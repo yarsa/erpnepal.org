@@ -5,7 +5,7 @@ import { INVOICES, LEAVES, net, vatOf } from './records'
 // The sections, labels and order of the app's Analytics page, worked out from the demo records.
 
 type Format = 'rs' | 'int' | 'float' | 'percent'
-type Tone = 'red' | 'green'
+type Tone = 'red' | 'orange' | 'green'
 export type Card = {
   label: string
   value: number
@@ -86,12 +86,19 @@ const SALES: Sale[] = [
   sale('2083-05-03', 'Chitwan Dairy', 135000),
   sale('2083-05-03', 'Pokhara Retail', 98000),
   sale('2083-05-10', 'Kathmandu Supplies', 102000),
-  sale('2083-05-17', 'Lumbini Agro', 92000),
+  sale('2083-05-17', 'Lumbini Agro', 97000),
+  sale('2083-05-20', 'Lumbini Agro', -5000),
   sale('2083-05-22', 'Sagarmatha Trading', 117000),
   sale('2083-05-24', 'Siliguri Stores', 39000, true, 'India'),
   sale('2083-05-29', 'Bhaktapur Crafts', 20000),
   ...INVOICES.map((r) => ({ date: ashwin(r.day).bs, customer: r.customer, amount: net(r), vat: vatOf(r), country: 'Nepal' })),
 ]
+
+/** A return is a sale below zero. It lowers the totals but is not an invoice. */
+const INVOICED = SALES.filter((s) => s.amount > 0)
+const RETURNED = SALES.filter((s) => s.amount < 0)
+const FAILED = [1, 1, 0]
+const NOT_SENT = 1
 
 const byMonth = (value: (s: Sale) => number) => MONTHS.map((_, i) => sum(SALES.filter((s) => monthOf(s.date) === i).map(value)))
 /** Totals by name, largest first. */
@@ -120,13 +127,13 @@ const customers = grouped(
   (s) => s.amount,
 )
 const countries = grouped(
-  SALES,
+  INVOICED,
   (s) => s.country,
   (s) => s.amount,
 )
 const taxable = sum(SALES.filter((s) => s.vat).map((s) => s.amount))
 const perDay: Record<string, number> = {}
-for (const s of SALES) perDay[s.date] = (perDay[s.date] ?? 0) + 1
+for (const s of INVOICED) perDay[s.date] = (perDay[s.date] ?? 0) + 1
 
 const bought = [122000, 161000, 150000]
 const inputVat = bought.map((n) => n * 0.13)
@@ -166,17 +173,19 @@ const present = Object.fromEntries(
     .map((d) => [d, SLIPS.length - TAKEN.filter((l) => l.from <= d && d <= l.to).length - (d === LAST ? 1 : 0)]),
 )
 
+const synced = INVOICED.length - sum(FAILED) - NOT_SENT
+
 export const SECTIONS: Section[] = [
   {
     title: 'Sales',
     cards: [
       money('Net Sales', sum(sales), { better: 'up', previous: 1433600, trend: sales }),
       money('Output VAT', sum(outputVat), { previous: 178380, trend: outputVat }),
-      { ...count('Invoices', SALES.length), better: 'up', previous: 18 },
-      money('Average Invoice', sum(sales) / SALES.length),
-      money('Returns'),
+      { ...count('Invoices', INVOICED.length), better: 'up', previous: 18 },
+      money('Average Invoice', sum(sales) / INVOICED.length),
+      money('Returns', -sum(RETURNED.map((s) => s.amount)), { tone: 'orange', note: 'Review' }),
       count('Cancelled Invoices'),
-      count('Invoices Without Buyer PAN'),
+      { ...count('Invoices Without Buyer PAN', INVOICED.filter((s) => s.country !== 'Nepal').length), tone: 'orange', note: 'Review' },
     ],
     widgets: [
       chart('bar', 'Sales and Output VAT by Month', MONTHS, [
@@ -197,18 +206,21 @@ export const SECTIONS: Section[] = [
   {
     title: 'IRD CBMS',
     cards: [
-      { ...count('Synced', SALES.length), tone: 'green', note: 'All sent' },
-      count('Failed'),
-      count('Not Sent'),
-      { label: 'Success Rate', value: 100, format: 'percent' },
+      count('Synced', synced),
+      { ...count('Failed', sum(FAILED)), tone: 'red', note: 'Resend' },
+      { ...count('Not Sent', NOT_SENT), tone: 'orange', note: 'Pending' },
+      { label: 'Success Rate', value: (synced * 100) / (synced + sum(FAILED)), format: 'percent' },
     ],
     widgets: [
-      chart('donut', 'Sync Status', ['Synced', 'Failed', 'Not Sent'], [{ name: 'Invoices', values: [SALES.length, 0, 0] }], 'int', [
-        GREEN,
-        RED,
-        COLORS[2],
-      ]),
-      chart('bar', 'Failures by Month', MONTHS, [{ name: 'Failed', values: MONTHS.map(() => 0) }], 'int', [RED]),
+      chart(
+        'donut',
+        'Sync Status',
+        ['Synced', 'Failed', 'Not Sent'],
+        [{ name: 'Invoices', values: [synced, sum(FAILED), NOT_SENT] }],
+        'int',
+        [GREEN, RED, COLORS[2]],
+      ),
+      chart('bar', 'Failures by Month', MONTHS, [{ name: 'Failed', values: FAILED }], 'int', [RED]),
     ],
   },
   {
@@ -280,7 +292,7 @@ export const SECTIONS: Section[] = [
   {
     title: 'Compliance',
     cards: [
-      count('Customers Without PAN'),
+      count('Customers Without PAN', 1),
       count('Suppliers Without PAN'),
       {
         label: 'Fiscal Year Elapsed',
@@ -292,14 +304,17 @@ export const SECTIONS: Section[] = [
   },
 ]
 
-export const flagged = (card: Card) => card.tone === 'red' && card.value > 0
+export const flagged = (card: Card) => (card.tone === 'red' || card.tone === 'orange') && card.value > 0
 const isMonthly = (w: Widget) => 'labels' in w && w.labels === MONTHS
 export const isEmpty = (w: Chart) => !w.series.some((s) => s.values.some(Boolean))
 
 /** The cards and charts one section shows, chosen the way the app chooses them. */
 export function viewOf({ cards, widgets }: Section) {
   const score = (c: Card) => (c.trend ? 2 : 0) + (c.previous ? 1 : 0)
-  const top = [...cards].sort((a, b) => score(b) - score(a)).slice(0, 4)
+  const top = cards
+    .filter((c) => !flagged(c) || score(c))
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, 4)
   const rest = cards.filter((c) => !top.includes(c) && !flagged(c))
   return {
     top: cards.filter((c) => top.includes(c)),

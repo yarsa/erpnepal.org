@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react'
+import { type CSSProperties, type ReactNode, useState } from 'react'
 import { cn } from '../../lib/cn'
 import { BLUE, type Chart, COLORS, type Figures, format, type Heatmap, isEmpty, short, type Widget, weekday, YEAR } from './analytics'
 
@@ -32,16 +32,16 @@ function Tooltip({ tip }: { tip: Tip | null }) {
 const describe = (c: Chart) =>
   c.series.map((s) => `${s.name}: ${c.labels.map((label, i) => `${label} ${format(s.values[i], c.format)}`).join(', ')}`).join('. ')
 
-function ticksFor(top: number) {
+function ticksFor(top: number, whole: boolean) {
   const size = 10 ** Math.floor(Math.log10(top))
-  const step = [0.2, 0.5, 1, 2].map((n) => n * size).find((n) => top / n <= 5) ?? size
+  const step = [0.2, 0.5, 1, 2].map((n) => n * size).find((n) => top / n <= 5 && (!whole || n >= 1)) ?? size
   return Array.from({ length: Math.ceil(top / step) + 1 }, (_, i) => i * step)
 }
 
 function Axis({ chart }: { chart: Chart }) {
   const [at, setAt] = useState<number | null>(null)
   const { labels, series, colors = COLORS } = chart
-  const ticks = ticksFor(Math.max(...series.flatMap((s) => s.values)))
+  const ticks = ticksFor(Math.max(...series.flatMap((s) => s.values)), chart.format === 'int')
   const top = ticks[ticks.length - 1]
   const lines = series.map((s, i) => ({ ...s, color: colors[i] })).filter((s) => chart.kind === 'line' || s.line)
   const bars = series.map((s, i) => ({ ...s, color: colors[i] })).filter((s) => chart.kind === 'bar' && !s.line)
@@ -63,14 +63,14 @@ function Axis({ chart }: { chart: Chart }) {
             <div
               key={label}
               className="flex h-full flex-1 items-end justify-center transition-colors"
-              style={at === i ? { background: 'color-mix(in srgb, currentColor 8%, transparent)' } : undefined}
+              style={{ '--n': i, background: at === i ? 'color-mix(in srgb, currentColor 8%, transparent)' : undefined } as CSSProperties}
               onPointerEnter={() => setAt(i)}
               onPointerDown={() => setAt(i)}
             >
               {bars.map((s) => (
                 <span
                   key={s.name}
-                  className="rounded-t"
+                  className="chart-up rounded-t"
                   style={{
                     width: `${60 / bars.length}%`,
                     maxWidth: '4rem',
@@ -83,7 +83,7 @@ function Axis({ chart }: { chart: Chart }) {
           ))}
         </div>
         {lines.map((s) => (
-          <div key={s.name} className="pointer-events-none absolute inset-0">
+          <div key={s.name} className="chart-draw pointer-events-none absolute inset-0">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="size-full overflow-visible" aria-hidden="true">
               <polyline
                 points={s.values.map((v, i) => `${middle(i)},${100 - (v / top) * 100}`).join(' ')}
@@ -159,6 +159,7 @@ function Parts({ chart }: { chart: Chart }) {
               {parts.map((p, i) => (
                 <circle
                   key={p.label}
+                  className="chart-turn"
                   cx="80"
                   cy="80"
                   r="56"
@@ -173,7 +174,7 @@ function Parts({ chart }: { chart: Chart }) {
             </g>
           </svg>
         ) : (
-          <div className="flex h-5 overflow-hidden rounded-lg">
+          <div className="chart-draw flex h-5 overflow-hidden rounded-lg">
             {parts.map((p, i) => (
               <span key={p.label} style={{ width: `${p.share}%`, background: p.color, ...hover(i) }} onPointerEnter={() => setAt(i)} />
             ))}
@@ -202,7 +203,7 @@ function Ranking({ chart }: { chart: Chart }) {
     <>
       <ol className="space-y-2.5 text-[13px]">
         {chart.labels.slice(0, all ? undefined : 5).map((name, i) => (
-          <li key={name} className="flex gap-2">
+          <li key={name} style={{ '--n': all ? 0 : i } as CSSProperties} className="flex gap-2">
             <span className="w-4 shrink-0 text-fg-3 text-xs tabular-nums">{i + 1}</span>
             <span className="min-w-0 flex-1">
               <span className="flex justify-between gap-2">
@@ -211,7 +212,7 @@ function Ranking({ chart }: { chart: Chart }) {
               </span>
               <span className="mt-1.5 flex items-center gap-2 text-fg-3 text-xs tabular-nums">
                 <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-                  <span className="block h-full rounded-full bg-fg-3" style={{ width: `${(values[i] / values[0]) * 100}%` }} />
+                  <span className="chart-right block h-full rounded-full bg-fg-3" style={{ width: `${(values[i] / values[0]) * 100}%` }} />
                 </span>
                 {Math.round((values[i] / total) * 100)}%
               </span>
@@ -250,7 +251,12 @@ function Calendar({ heatmap }: { heatmap: Heatmap }) {
   return (
     <div className="overflow-x-auto text-fg-3">
       <div className="relative" style={{ minWidth: wide }} onPointerLeave={() => setAt(null)}>
-        <svg viewBox={`0 0 ${wide} ${tall}`} className="w-full" role="img" aria-label={`${heatmap.title}, one square for each day`}>
+        <svg
+          viewBox={`0 0 ${wide} ${tall}`}
+          className="chart-draw w-full"
+          role="img"
+          aria-label={`${heatmap.title}, one square for each day`}
+        >
           <g fill="currentColor" fontSize="9">
             {YEAR.map((date, i) =>
               date.endsWith('-01') ? (
@@ -324,7 +330,7 @@ export function Spark({ values, className }: { values?: number[]; className?: st
     <svg
       viewBox="0 0 100 32"
       preserveAspectRatio="none"
-      className={cn('h-10 w-full', className)}
+      className={cn('chart-draw h-10 w-full', className)}
       style={{ color: BLUE }}
       aria-hidden="true"
     >

@@ -4,9 +4,14 @@ export default {
   ...en,
   nav: [
     { label: 'फिचरहरू', href: '/features/' },
-    { label: 'एड-अन', href: '/addons/' },
-    { label: 'गाइड', href: '/guides/' },
-    { label: 'वर्कफ्लो', href: '/workflows/' },
+    {
+      label: 'स्रोतहरू',
+      items: [
+        { label: 'एड-अन', href: '/addons/', icon: 'lucide-plug', body: 'QR भुक्तानी, SMS र हाजिरी मेसिन।' },
+        { label: 'गाइड', href: '/guides/', icon: 'lucide-book-open', body: 'भ्याट, CBMS र तलबबारे छोटा जवाफ।' },
+        { label: 'वर्कफ्लो', href: '/workflows/', icon: 'lucide-git-branch', body: 'आफ्नो व्यवसाय कहाँबाट सुरु गर्ने, हेर्नुहोस्।' },
+      ],
+    },
   ],
   install: { label: 'इन्स्टल', href: '/ne/#get-started' },
   home: 'होम',

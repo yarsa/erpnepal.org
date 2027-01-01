@@ -8,7 +8,7 @@ function Viewport() {
   const { toasts } = Toast.useToastManager()
   return (
     <Toast.Portal>
-      <Toast.Viewport className="fixed right-4 bottom-4 z-50 flex w-72 flex-col gap-2">
+      <Toast.Viewport className="fixed right-4 bottom-20 z-50 flex w-72 flex-col gap-2">
         {toasts.map((toast) => (
           <Toast.Root
             key={toast.id}

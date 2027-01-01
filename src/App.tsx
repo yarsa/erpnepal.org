@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SearchButton } from './components/SearchButton'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
 import { type Copy, type Locale, LocaleProvider, useStrings } from './lib/i18n'
@@ -18,6 +19,7 @@ function Layout({ path, children }: { path: string; children: ReactNode }) {
       <SiteHeader path={path} />
       <main id="main">{children}</main>
       <SiteFooter />
+      <SearchButton />
     </>
   )
 }
