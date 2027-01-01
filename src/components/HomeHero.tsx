@@ -1,28 +1,91 @@
 import { Toggle } from '@base-ui/react/toggle'
 import { ToggleGroup } from '@base-ui/react/toggle-group'
 import { IconArrowRight, IconCirclePlus, IconLayoutList, IconPlus, IconTable } from '@tabler/icons-react'
-import { useRef, useState } from 'react'
+import { type RefObject, startTransition, useEffect, useRef, useState } from 'react'
 import { useStrings } from '../lib/i18n'
 import { ContentIcon } from '../lib/icons'
-import { useMinWidth } from '../lib/useMinWidth'
-import { DemoPanel, DemoTable } from './FeatureExplorer'
+import type { View } from './desk/context'
+import { DeskPanel } from './desk/DeskPanel'
+import { loadTour } from './desk/DeskScreen'
+import type { FeatureKey } from './desk/data'
 import { LinkButton } from './ui/button'
 import { CheckDot } from './ui/check'
 
+const ORDER: FeatureKey[] = [
+  'accounting',
+  'analytics',
+  'audit',
+  'billing',
+  'biometric',
+  'cbms',
+  'crm',
+  'hr',
+  'certification',
+  'dates',
+  'payroll',
+  'stock',
+]
+
+const TOUR: FeatureKey[] = ['billing', 'payroll']
+const TOUR_STEP = 3000
+
+/** Walks the demo through a few apps, once per page load. Any use of the demo stops it. */
+function useTour(demo: RefObject<HTMLElement | null>, open: (feature: FeatureKey) => void) {
+  useEffect(() => {
+    const el = demo.current
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timers: number[] = []
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        loadTour()
+        TOUR.forEach((feature, i) => {
+          timers.push(window.setTimeout(() => startTransition(() => open(feature)), TOUR_STEP * (i + 1)))
+        })
+      },
+      { threshold: 0.2 },
+    )
+    observer.observe(el)
+    const controller = new AbortController()
+    const stop = () => {
+      observer.disconnect()
+      timers.forEach(window.clearTimeout)
+      controller.abort()
+    }
+    for (const event of ['pointerdown', 'keydown', 'scroll'])
+      el.addEventListener(event, stop, { capture: true, passive: true, signal: controller.signal })
+    return () => {
+      observer.disconnect()
+      timers.forEach(window.clearTimeout)
+      controller.abort()
+    }
+  }, [demo, open])
+}
+
 export function HomeHero() {
-  const { t } = useStrings()
-  const tabs = t.features.tabs
-  const [selected, setSelected] = useState(['payroll', 'billing'])
-  const [view, setView] = useState('document')
-  const wide = useMinWidth(640)
+  const { t, ui } = useStrings()
+  const all = [...t.features.tabs, ...t.demo.apps]
+  const tabs = ORDER.flatMap((key) => all.filter((app) => app.value === key).map((app) => ({ ...app, value: key })))
+  const [selected, setSelected] = useState<FeatureKey[]>(['analytics', 'billing', 'payroll'])
+  const [view, setView] = useState<View>('document')
   const panel = useRef<HTMLDivElement>(null)
 
-  // Newest selection first, so each added feature's demo appears at the top of the window.
-  function choose(next: string[]) {
-    if (next.length === 0) return
-    const added = next.filter((value) => !selected.includes(value))
-    setSelected([...added, ...selected.filter((value) => next.includes(value))])
-    if (added.length) panel.current?.scrollTo({ top: 0, behavior: 'smooth' })
+  const [shown, setShown] = useState<FeatureKey>('analytics')
+
+  const demo = useRef<HTMLDivElement>(null)
+  useTour(demo, setShown)
+
+  function show(feature: FeatureKey, next: View = view) {
+    setShown(feature)
+    setView(next)
+    panel.current?.scrollTo({ top: 0 })
+  }
+  /** Adding an app also opens it; removing one leaves the page on screen. */
+  function toggle(feature: FeatureKey) {
+    if (selected.includes(feature)) return setSelected(selected.filter((value) => value !== feature))
+    setSelected([...selected, feature])
+    show(feature)
   }
   const hero = t.hero as typeof t.hero & { titleTail?: string }
   const [before, after] = hero.eyebrow.split(hero.eyebrowStrong)
@@ -84,17 +147,17 @@ export function HomeHero() {
         </ul>
       </div>
 
-      <div className="mx-auto mt-12 max-w-5xl px-5 pb-14 md:px-8 md:pb-20">
-        <div className="overflow-hidden rounded-2xl bg-surface text-left shadow-lg" data-nosnippet>
+      <div className="mx-auto mt-12 max-w-6xl px-5 pb-14 md:px-8 md:pb-20">
+        <div ref={demo} className="overflow-hidden rounded-2xl bg-surface text-left shadow-lg" data-nosnippet>
           <div className="flex h-11 items-center gap-3 border-line border-b px-4">
             <TrafficLights />
             <p className="min-w-0 flex-1 truncate text-fg-3 text-xs" aria-hidden="true">
               Nepal Compliance <span className="px-1 text-fg-4">/</span>
-              <span className="text-fg-2">{tabs.find((tab) => tab.value === selected[0])?.label}</span>
+              <span className="text-fg-2">{tabs.find((tab) => tab.value === shown)?.label}</span>
             </p>
             <ToggleGroup
               value={[view]}
-              onValueChange={(next) => next[0] && setView(next[0])}
+              onValueChange={(next) => next[0] && setView(next[0] as View)}
               aria-label={t.demo.views.label}
               className="flex shrink-0 rounded-lg bg-muted p-0.5"
             >
@@ -116,66 +179,69 @@ export function HomeHero() {
             </ToggleGroup>
           </div>
           <div className="sm:flex">
-            <div className="flex items-center gap-2 overflow-x-auto border-line border-b p-3 [scrollbar-width:none] sm:w-60 sm:shrink-0 sm:flex-col sm:items-stretch sm:overflow-visible sm:border-r sm:border-b-0">
-              <ToggleGroup
-                multiple
-                value={selected}
-                onValueChange={choose}
-                orientation={wide ? 'vertical' : 'horizontal'}
-                aria-label={t.demo.previewLabel}
-                className="flex gap-1.5 sm:flex-col sm:gap-0.5"
-              >
-                {tabs.map((tab) => (
-                  <Toggle
-                    key={tab.value}
-                    value={tab.value}
-                    className="group/item flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-line-strong py-1 pr-3 pl-1.5 font-medium text-fg-2 text-sm transition-colors hover:border-fg/40 hover:text-fg data-pressed:border-transparent data-pressed:bg-muted data-pressed:text-fg sm:h-11 sm:gap-2.5 sm:rounded-lg sm:border-transparent sm:px-1.5 sm:hover:border-transparent sm:hover:bg-muted/60 sm:data-pressed:bg-muted"
-                  >
-                    <span className="grid size-6 shrink-0 place-items-center rounded-md bg-muted text-fg-3 transition-colors group-data-pressed/item:bg-surface group-data-pressed/item:text-fg group-data-pressed/item:shadow-sm sm:size-8">
-                      <ContentIcon name={tab.icon} className="size-4" />
-                    </span>
-                    <span className="group-data-pressed/item:font-semibold sm:flex-1 sm:text-left">{tab.label}</span>
-                    <IconCirclePlus
-                      className="size-[18px] shrink-0 text-fg-3 group-data-pressed/item:hidden"
-                      stroke={1.5}
-                      aria-hidden="true"
-                    />
-                    <CheckDot className="hidden size-[18px] text-fg group-data-pressed/item:block" />
-                  </Toggle>
-                ))}
-              </ToggleGroup>
-              <a
-                href={t.demo.moreApps.href}
-                className="flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-line-strong border-dashed py-1 pr-3 pl-1.5 font-medium text-fg-3 text-sm transition-colors hover:border-fg/40 hover:text-fg sm:mt-0.5 sm:h-11 sm:gap-2.5 sm:rounded-lg sm:px-1.5"
-              >
-                <span className="grid size-6 shrink-0 place-items-center rounded-md border border-line-strong border-dashed sm:size-8">
-                  <IconPlus className="size-4" aria-hidden="true" />
-                </span>
-                <span className="sm:flex-1">{t.demo.moreApps.label}</span>
-                <IconArrowRight className="size-4 shrink-0" aria-hidden="true" />
-              </a>
-              <LinkButton
-                href={hero.secondary.href}
-                variant="solid"
-                className="outline-sweep shrink-0 rounded-full font-semibold [--sweep-gap:2px] sm:mt-auto sm:rounded-lg sm:before:rounded-[calc(var(--radius-lg)+3px)]"
-              >
-                <IconPlus className="size-4" aria-hidden="true" />
-                {t.demo.addFeatures}
-              </LinkButton>
-            </div>
-            <div ref={panel} className="h-[26rem] min-w-0 flex-1 space-y-4 overflow-y-auto bg-subtle p-4 sm:h-[32rem] md:p-5">
-              {view === 'table' ? (
-                <div className="panel-in overflow-hidden rounded-2xl border border-line bg-surface">
-                  <DemoTable values={selected} />
-                </div>
-              ) : (
-                selected.map((value) => (
-                  <div key={value} className="panel-in overflow-hidden rounded-2xl border border-line bg-surface">
-                    <DemoPanel value={value} />
+            <div className="relative border-line border-b sm:w-60 sm:shrink-0 sm:border-r sm:border-b-0">
+              <div className="flex items-center gap-2 overflow-x-auto p-3 [scrollbar-width:none] sm:absolute sm:inset-0 sm:flex-col sm:items-stretch sm:overflow-visible">
+                <div className="contents sm:-m-1 sm:block sm:min-h-0 sm:overflow-y-auto sm:p-1">
+                  {/* biome-ignore lint/a11y/useSemanticElements: a fieldset would bring form semantics to a list of apps. */}
+                  <div role="group" aria-label={t.demo.previewLabel} className="flex gap-1.5 sm:flex-col sm:gap-0.5">
+                    {tabs.map((tab) => {
+                      const added = selected.includes(tab.value)
+                      return (
+                        <div
+                          key={tab.value}
+                          data-shown={tab.value === shown || undefined}
+                          className="group/item flex h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-line-strong font-medium text-fg-2 text-sm transition-colors hover:border-fg/40 hover:text-fg data-shown:border-transparent data-shown:bg-muted data-shown:text-fg sm:rounded-lg sm:border-transparent sm:hover:border-transparent sm:hover:bg-muted/60 sm:data-shown:bg-muted"
+                        >
+                          <button
+                            type="button"
+                            aria-current={tab.value === shown || undefined}
+                            onClick={() => show(tab.value)}
+                            className="flex h-full items-center gap-2 rounded-[inherit] pl-1.5 sm:flex-1 sm:gap-2.5"
+                          >
+                            <span className="grid size-6 shrink-0 place-items-center rounded-md bg-muted text-fg-3 transition-colors group-data-shown/item:bg-surface group-data-shown/item:text-fg group-data-shown/item:shadow-sm sm:size-7">
+                              <ContentIcon name={tab.icon} className="size-4" />
+                            </span>
+                            <span className="group-data-shown/item:font-semibold">{tab.label}</span>
+                          </button>
+                          <button
+                            type="button"
+                            aria-pressed={added}
+                            aria-label={ui.a11y.addApp.replace('{app}', tab.label)}
+                            onClick={() => toggle(tab.value)}
+                            className="grid h-full w-9 shrink-0 place-items-center rounded-[inherit] text-fg-3 transition-colors hover:text-fg"
+                          >
+                            {added ? (
+                              <CheckDot className="size-[18px] text-fg" />
+                            ) : (
+                              <IconCirclePlus className="size-[18px]" stroke={2} aria-hidden="true" />
+                            )}
+                          </button>
+                        </div>
+                      )
+                    })}
                   </div>
-                ))
-              )}
+                  <a
+                    href={t.demo.moreApps.href}
+                    className="flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-line-strong border-dashed py-1 pr-3 pl-1.5 font-medium text-fg-3 text-sm transition-colors hover:border-fg/40 hover:text-fg sm:mt-0.5 sm:h-9 sm:gap-2.5 sm:rounded-lg sm:px-1.5"
+                  >
+                    <span className="grid size-6 shrink-0 place-items-center rounded-md border border-line-strong border-dashed sm:size-7">
+                      <IconPlus className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="sm:flex-1">{t.demo.moreApps.label}</span>
+                    <IconArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                  </a>
+                </div>
+                <LinkButton
+                  href={hero.secondary.href}
+                  variant="solid"
+                  className="outline-sweep shrink-0 rounded-full font-semibold [--sweep-gap:2px] sm:mt-auto sm:rounded-lg sm:before:rounded-[calc(var(--radius-lg)+3px)]"
+                >
+                  <IconPlus className="size-4" aria-hidden="true" />
+                  {t.demo.addFeatures}
+                </LinkButton>
+              </div>
             </div>
+            <DeskPanel ref={panel} feature={shown} view={view} onShow={show} />
           </div>
         </div>
       </div>

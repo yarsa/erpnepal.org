@@ -84,5 +84,6 @@ export default {
     site: 'Product',
     project: 'Project',
     solutions: 'ERP for Nepal',
+    addApp: 'Add {app}',
   },
 }

@@ -32,5 +32,6 @@ export default {
     site: 'साइट',
     project: 'प्रोजेक्ट',
     solutions: 'नेपालका लागि ERP',
+    addApp: '{app} थप्नुहोस्',
   },
 } satisfies typeof en
