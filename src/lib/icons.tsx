@@ -4,8 +4,11 @@ import {
   IconBriefcase,
   IconCalculator,
   IconCalendarEvent,
+  IconCertificate,
   IconChartBar,
+  IconChartDots,
   IconCloudUpload,
+  IconFingerprint,
   IconGitBranch,
   IconLifebuoy,
   IconPackage,
@@ -13,6 +16,7 @@ import {
   IconReceipt,
   IconServer,
   IconShieldCheck,
+  IconTargetArrow,
   IconTool,
   IconUsers,
 } from '@tabler/icons-react'
@@ -33,6 +37,10 @@ const icons: Record<string, Icon> = {
   'lucide-briefcase': IconBriefcase,
   'lucide-chart': IconChartBar,
   'lucide-cloud-upload': IconCloudUpload,
+  'lucide-chart-line': IconChartDots,
+  'lucide-fingerprint': IconFingerprint,
+  'lucide-certificate': IconCertificate,
+  'lucide-target': IconTargetArrow,
 }
 
 export function ContentIcon({ name, className }: { name: string; className?: string }) {

@@ -114,7 +114,7 @@
 }
 
 html {
-  scroll-padding-top: 72px;
+  scroll-padding-top: 80px;
   -webkit-font-smoothing: antialiased;
   interpolate-size: allow-keywords;
 }
@@ -123,6 +123,38 @@ body {
   background: var(--page);
   color: var(--fg);
   font-feature-settings: "cv11", "ss01";
+}
+
+/* Reading progress on guide pages, along the bottom edge of the floating header. */
+.read-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    position: absolute;
+    inset: auto 14px -5px;
+    display: block;
+    height: 9px;
+    overflow-x: clip;
+  }
+
+  .read-progress::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at calc(100% - 4.5px) 50%, #f97316 3.5px, transparent 4px),
+      linear-gradient(#f97316, #f97316) 0 50% / calc(100% - 6px) 1.5px no-repeat;
+    animation: read-progress linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes read-progress {
+    from {
+      transform: translateX(-100%);
+    }
+  }
 }
 
 /* Footer wordmark: sized to the container width, fading into the panel. */

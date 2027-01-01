@@ -77,7 +77,7 @@ export function FeaturesMenu({ label, className }: { label: string; className: s
         <IconChevronDown className={cn('size-3.5 transition-transform duration-200', open && 'rotate-180')} aria-hidden="true" />
       </button>
       {mounted && (
-        <div id={id} hidden={!open} className="-left-4 absolute top-full z-40 pt-1">
+        <div id={id} hidden={!open} className="-left-4 absolute top-full z-40 pt-4">
           <div className="panel-in rounded-2xl border border-line bg-surface shadow-lg">
             <Suspense fallback={<div className="h-80 w-[40rem]" />}>
               <FeaturesMenuPanel />

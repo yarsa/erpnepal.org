@@ -17,6 +17,15 @@ export function FaqList() {
             {discussions.label}
             <IconArrowUpRight className="size-4" aria-hidden="true" />
           </LinkButton>
+          <img
+            src="/assets/art/chautari.svg"
+            alt=""
+            width={340}
+            height={244}
+            loading="lazy"
+            decoding="async"
+            className="mt-6 hidden h-auto w-full max-w-68 select-none md:block dark:hue-rotate-180 dark:invert"
+          />
         </div>
         {/* hiddenUntilFound keeps answers in the HTML and findable with Ctrl+F. */}
         <Accordion.Root hiddenUntilFound className="space-y-3">

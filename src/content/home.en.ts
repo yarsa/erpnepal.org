@@ -1,5 +1,4 @@
-export const repo = 'https://github.com/yarsa/nepal-compliance'
-const readme = `${repo}#readme`
+import { installCommands, readme, repo } from './repo.ts'
 
 export default {
   dates: {
@@ -184,26 +183,34 @@ export default {
       heading: 'VAT return',
       period: 'Ashwin 2083',
       rows: [
-        { label: 'Taxable sales', amount: '2,40,000' },
-        { label: 'Output VAT 13%', amount: '31,200' },
+        { label: 'Taxable sales', amount: '6,21,000' },
+        { label: 'Output VAT 13%', amount: '80,730' },
         { label: 'Taxable purchases', amount: '1,50,000' },
         { label: 'Input VAT 13%', amount: '− 19,500' },
       ],
-      total: { label: 'VAT payable (Rs)', amount: '11,700' },
+      total: { label: 'VAT payable (Rs)', amount: '61,230' },
     },
     cbms: {
       heading: 'CBMS sync log',
       rows: [
-        { doc: 'SINV-2083-00042', type: 'Sales invoice', status: 'Synced', ok: true },
-        { doc: 'SRET-2083-00003', type: 'Sales return', status: 'Synced', ok: true },
-        { doc: 'SINV-2083-00043', type: 'Sales invoice', status: 'Retry queued', ok: false },
+        { doc: 'SINV-2083-00042', type: 'Sales invoice', status: 'Synced' },
+        { doc: 'SRET-2083-00003', type: 'Sales return', status: 'Synced' },
+        { doc: 'SINV-2083-00043', type: 'Sales invoice', status: 'Synced' },
       ],
     },
+    only: 'This is a demo. Install the app to use it.',
     tag: 'Demo data',
     addFeatures: 'Install Apps',
+    apps: [
+      { value: 'analytics', icon: 'lucide-chart-line', label: 'Analytics' },
+      { value: 'biometric', icon: 'lucide-fingerprint', label: 'Biometric' },
+      { value: 'crm', icon: 'lucide-target', label: 'CRM' },
+      { value: 'certification', icon: 'lucide-certificate', label: 'IRD Certification' },
+      { value: 'stock', icon: 'lucide-package', label: 'Stock' },
+    ],
     moreApps: { label: 'More apps', href: '/addons/' },
     views: { label: 'View', document: 'Document', table: 'Table' },
-    columns: { amount: 'Amount (Rs)', status: 'Status', item: 'Item', days: 'Days', document: 'Document', action: 'Action', date: 'Date', feature: 'Feature', record: 'Record', value: 'Value' },
+    columns: { amount: 'Amount (Rs)', status: 'Status', item: 'Item', days: 'Days', document: 'Document', action: 'Action', date: 'Date' },
     previewLabel: 'Product preview with demo data',
   },
   compliance: {
@@ -277,10 +284,7 @@ export default {
     title: 'Get started',
     technical: {
       body: 'Needs a Frappe site with ERPNext and Frappe HR.',
-      commands: [
-        'bench get-app https://github.com/yarsa/nepal-compliance.git',
-        'bench --site your_site_name install-app nepal_compliance',
-      ],
+      commands: installCommands,
       copy: 'Copy',
       copied: 'Copied',
       copyFailed: 'Couldn’t copy. Select the commands instead.',
@@ -355,5 +359,5 @@ export default {
     ],
     readme,
   },
-  language: { en: 'EN', ne: 'नेपाली', soon: 'Only the homepage is in Nepali for now' },
+  language: { en: 'En', ne: 'ने', soon: 'Only the homepage is in Nepali for now' },
 }

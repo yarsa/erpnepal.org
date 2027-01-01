@@ -1,4 +1,5 @@
-import en, { repo } from './home.en.ts'
+import type en from './home.en.ts'
+import { installCommands, readme, repo } from './repo.ts'
 
 
 export default {
@@ -185,26 +186,34 @@ export default {
       heading: 'भ्याट रिटर्न',
       period: 'असोज २०८३',
       rows: [
-        { label: 'करयोग्य बिक्री', amount: '2,40,000' },
-        { label: 'बिक्रीमा भ्याट १३%', amount: '31,200' },
+        { label: 'करयोग्य बिक्री', amount: '6,21,000' },
+        { label: 'बिक्रीमा भ्याट १३%', amount: '80,730' },
         { label: 'करयोग्य खरिद', amount: '1,50,000' },
         { label: 'खरिदमा भ्याट १३%', amount: '− 19,500' },
       ],
-      total: { label: 'तिर्नुपर्ने भ्याट (रु)', amount: '11,700' },
+      total: { label: 'तिर्नुपर्ने भ्याट (रु)', amount: '61,230' },
     },
     cbms: {
       heading: 'CBMS सिंक लग',
       rows: [
-        { doc: 'SINV-2083-00042', type: 'बिक्री बिल', status: 'सिंक भयो', ok: true },
-        { doc: 'SRET-2083-00003', type: 'बिक्री फिर्ता', status: 'सिंक भयो', ok: true },
-        { doc: 'SINV-2083-00043', type: 'बिक्री बिल', status: 'फेरि पठाउँदै', ok: false },
+        { doc: 'SINV-2083-00042', type: 'बिक्री बिल', status: 'सिंक भयो' },
+        { doc: 'SRET-2083-00003', type: 'बिक्री फिर्ता', status: 'सिंक भयो' },
+        { doc: 'SINV-2083-00043', type: 'बिक्री बिल', status: 'सिंक भयो' },
       ],
     },
+    only: 'यो नमुना मात्र हो। प्रयोग गर्न एप इन्स्टल गर्नुहोस्।',
     tag: 'नमुना डेटा',
     addFeatures: 'एप इन्स्टल गर्नुहोस्',
+    apps: [
+      { value: 'analytics', icon: 'lucide-chart-line', label: 'एनालिटिक्स' },
+      { value: 'biometric', icon: 'lucide-fingerprint', label: 'बायोमेट्रिक' },
+      { value: 'crm', icon: 'lucide-target', label: 'CRM' },
+      { value: 'certification', icon: 'lucide-certificate', label: 'IRD सर्टिफिकेसन' },
+      { value: 'stock', icon: 'lucide-package', label: 'स्टक' },
+    ],
     moreApps: { label: 'थप एपहरू', href: '/addons/' },
     views: { label: 'दृश्य', document: 'कागजात', table: 'तालिका' },
-    columns: { amount: 'रकम (रु)', status: 'स्थिति', item: 'विवरण', days: 'दिन', document: 'कागजात', action: 'कार्य', date: 'मिति', feature: 'फिचर', record: 'रेकर्ड', value: 'मान' },
+    columns: { amount: 'रकम (रु)', status: 'स्थिति', item: 'विवरण', days: 'दिन', document: 'कागजात', action: 'कार्य', date: 'मिति' },
     previewLabel: 'नमुना डेटासहित सफ्टवेयरको झलक',
   },
   compliance: {
@@ -278,7 +287,7 @@ export default {
     title: 'सुरु गरौं',
     technical: {
       body: 'ERPNext र Frappe HR भएको Frappe साइट चाहिन्छ।',
-      commands: en.getStarted.technical.commands,
+      commands: installCommands,
       copy: 'कपी',
       copied: 'कपी भयो',
       copyFailed: 'कपी भएन। कमान्ड आफैं सेलेक्ट गरेर कपी गर्नुहोस्।',
@@ -351,7 +360,7 @@ export default {
       { label: 'GPL-3.0 लाइसेन्स', href: `${repo}/blob/master/LICENSE` },
       { label: 'साइटम्याप', href: '/sitemap.xml' },
     ],
-    readme: en.footer.readme,
+    readme,
   },
-  language: { en: 'EN', ne: 'नेपाली', soon: 'अहिलेलाई होमपेज मात्र नेपालीमा छ' },
+  language: { en: 'En', ne: 'ने', soon: 'अहिलेलाई होमपेज मात्र नेपालीमा छ' },
 } satisfies typeof en

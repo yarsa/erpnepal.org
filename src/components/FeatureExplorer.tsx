@@ -19,7 +19,7 @@ export const chip =
 const segment =
   'min-w-16 rounded-md px-4 py-1.5 text-center text-sm text-fg-3 transition-colors hover:text-fg data-pressed:bg-surface data-pressed:font-medium data-pressed:text-fg data-pressed:shadow-sm'
 
-export function DemoPanel({ value }: { value: string }) {
+function DemoPanel({ value }: { value: string }) {
   const { t } = useStrings()
   const { calendar } = useCalendar()
   const d = t.dates
@@ -147,7 +147,7 @@ export function DemoPanel({ value }: { value: string }) {
                       </span>
                     </th>
                     <td className="px-3 py-2.5 text-right">
-                      <Badge size="sm" tone={row.ok ? 'green' : 'amber'}>
+                      <Badge size="sm" tone="green">
                         {row.status}
                       </Badge>
                     </td>
@@ -241,73 +241,6 @@ export function DemoPanel({ value }: { value: string }) {
         </div>
       )
   }
-}
-
-export function DemoTable({ values }: { values: string[] }) {
-  const { t } = useStrings()
-  const { calendar } = useCalendar()
-  const demo = t.demo
-  const rows: Record<string, (readonly [string, string])[]> = {
-    billing: [
-      ...demo.invoice.lines.map((l) => [l.label, l.amount] as const),
-      [demo.invoice.total.label, demo.invoice.total.amount],
-      [demo.invoice.number, demo.invoice.status],
-    ],
-    payroll: [...demo.slip.lines.map((l) => [l.label, l.amount] as const), [demo.slip.total.label, demo.slip.total.amount]],
-    hr: demo.leave.rows.map((r) => [r.label, r.value] as const),
-    dates: demo.calendar.rows.map((r) => [r.label, `${t.dates[r.key][calendar]} ${demo.calendar[calendar]}`] as const),
-    audit: demo.audit.rows.map((r) => [r.doc, r.action] as const),
-    accounting: [...demo.vat.rows.map((r) => [r.label, r.amount] as const), [demo.vat.total.label, demo.vat.total.amount]],
-    cbms: demo.cbms.rows.map((r) => [r.doc, r.status] as const),
-  }
-  return (
-    <table className="w-full text-sm">
-      <thead className="border-line border-b bg-subtle">
-        <tr>
-          <th scope="col" className="px-3 py-2 pl-4 text-left font-medium text-fg-4 text-xs max-sm:hidden">
-            {demo.columns.feature}
-          </th>
-          <th scope="col" className="px-3 py-2 text-left font-medium text-fg-4 text-xs">
-            {demo.columns.record}
-          </th>
-          <th scope="col" className="px-3 py-2 text-left font-medium text-fg-4 text-xs pr-4 text-right">
-            {demo.columns.value}
-          </th>
-        </tr>
-      </thead>
-      {values.map((value) => {
-        const tab = t.features.tabs.find((item) => item.value === value)
-        const list = rows[value] ?? []
-        return (
-          <tbody key={value} className="border-line border-b last:border-b-0">
-            <tr className="sm:hidden">
-              <th scope="rowgroup" colSpan={2} className="bg-subtle/60 px-3 py-2 text-left font-medium text-fg text-xs">
-                {tab?.label}
-              </th>
-            </tr>
-            {list.map(([record, amount], i) => (
-              <tr key={`${record}-${amount}`} className="transition-colors hover:bg-subtle">
-                {i === 0 && (
-                  <th
-                    scope="rowgroup"
-                    rowSpan={list.length}
-                    className="w-40 border-line border-r py-2.5 pr-3 pl-4 text-left align-top font-medium text-fg max-sm:hidden"
-                  >
-                    <span className="flex items-center gap-2">
-                      {tab && <ContentIcon name={tab.icon} className="size-4 shrink-0 text-fg-3" />}
-                      {tab?.label}
-                    </span>
-                  </th>
-                )}
-                <td className="break-words px-3 py-2.5 text-fg-2">{record}</td>
-                <td className="py-2.5 pr-3 pl-3 text-right text-fg tabular-nums sm:whitespace-nowrap sm:pr-4">{amount}</td>
-              </tr>
-            ))}
-          </tbody>
-        )
-      })}
-    </table>
-  )
 }
 
 export function FeatureExplorer() {

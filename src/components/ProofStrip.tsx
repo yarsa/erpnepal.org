@@ -1,6 +1,6 @@
 import { type Icon, IconArrowUpRight, IconDownload, IconGitFork, IconScale, IconStar, IconUsers } from '@tabler/icons-react'
 import { useEffect, useRef, useState } from 'react'
-import { repo } from '../content/home.en.ts'
+import { repo } from '../content/repo.ts'
 import { useStrings } from '../lib/i18n'
 import { compact, useStats } from '../lib/stats'
 
