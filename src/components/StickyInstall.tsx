@@ -4,9 +4,9 @@ import { cn } from '../lib/cn'
 import { useStrings } from '../lib/i18n'
 import { LinkButton } from './ui/button'
 
-// Phones only. Hidden while the hero, Get started or the footer is on screen,
+// Phones only. Hidden while the hero, Get started, the closing section or the footer is on screen,
 // so it never doubles up with another Install button or covers the footer links.
-const watched = ['#hero-title', '#get-started', 'footer']
+const watched = ['#hero-title', '#get-started', '#closing', 'footer']
 
 export function StickyInstall() {
   const { ui } = useStrings()

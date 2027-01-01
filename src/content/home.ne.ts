@@ -324,6 +324,7 @@ export default {
       { label: 'योगदान गर्ने तरिका', href: `${repo}/blob/master/CONTRIBUTING.md` },
     ],
   },
+  closing: { title: 'चलाएर हेर्न तयार हुनुहुन्छ?', action: { label: 'फ्रीमा इन्स्टल गर्नुहोस्', href: '#get-started' } },
   footer: {
     solutions: [
       { label: 'लेखा सफ्टवेयर', href: '/accounting-software-nepal/' },
