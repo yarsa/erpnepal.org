@@ -17,7 +17,7 @@ export default function MobileMenu({
   toggleTheme: () => void
   showLanguage: boolean
 }) {
-  const { locale, t, ui } = useStrings()
+  const { locale, ui } = useStrings()
   const other = locale === 'en' ? 'ne' : 'en'
   // A keyboard user keeps focus on the trigger that replaces the placeholder.
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -43,7 +43,7 @@ export default function MobileMenu({
             {showLanguage && (
               <Menu.LinkItem href={homePath[other]} lang={other} className={item}>
                 <IconLanguage className="size-4 text-fg-3" aria-hidden="true" />
-                {other === 'ne' ? t.language.ne : 'English'}
+                {other === 'ne' ? 'नेपाली' : 'English'}
               </Menu.LinkItem>
             )}
             <Menu.Item onClick={toggleTheme} className={`${item} sm:hidden`}>
