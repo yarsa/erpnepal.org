@@ -8,7 +8,7 @@ import type { View } from './desk/context'
 import { DeskPanel } from './desk/DeskPanel'
 import { loadTour } from './desk/DeskScreen'
 import type { FeatureKey } from './desk/data'
-import { LinkButton } from './ui/button'
+import { installOutline, LinkButton } from './ui/button'
 import { CheckDot } from './ui/check'
 
 const ORDER: FeatureKey[] = [
@@ -124,12 +124,7 @@ export function HomeHero() {
             {hero.primary.label}
             <IconArrowRight className="size-4" aria-hidden="true" />
           </LinkButton>
-          <LinkButton
-            href={hero.secondary.href}
-            variant="outline"
-            size="xl"
-            className="dark:border-orange-700 dark:bg-transparent dark:font-semibold dark:text-white dark:hover:bg-orange-700/30"
-          >
+          <LinkButton href={hero.secondary.href} variant="outline" size="xl" className={installOutline}>
             {hero.secondary.label}
           </LinkButton>
         </div>

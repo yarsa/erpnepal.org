@@ -1,6 +1,6 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from 'react'
 
-// Which "What it does" tab is open. The hero chips set it, so a chip opens its
+// Which "How it works" tab is open. The hero chips set it, so a chip opens its
 // tab and scrolls there. Links use #feature-<tab>, which also works on load.
 const FeatureTabContext = createContext<{ active: string; select: (tab: string) => void; open: (tab: string) => void }>({
   active: '',

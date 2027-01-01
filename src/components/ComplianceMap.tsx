@@ -1,3 +1,4 @@
+import { type CSSProperties, type RefObject, useEffect, useRef, useState } from 'react'
 import { cn } from '../lib/cn'
 import { useStrings } from '../lib/i18n'
 
@@ -7,9 +8,9 @@ const order: Status[] = ['supported', 'beta', 'progress']
 // The node's fill carries the status; a text label always sits beside it too.
 // --done is black in light mode and green in dark mode (set on the section).
 // Drawn as SVG on a 24 unit grid so every size stays round and centred.
-function Node({ status, small }: { status: Status; small?: boolean }) {
+function Node({ status, small, className }: { status: Status; small?: boolean; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={cn('shrink-0', small ? 'size-4' : 'size-6')} aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={cn('shrink-0', small ? 'size-4' : 'size-6', className)} aria-hidden="true">
       {status === 'supported' && (
         <>
           <circle cx="12" cy="12" r="12" className="fill-(--done)" />
@@ -42,13 +43,75 @@ const bar: Record<Status, string> = {
   progress: 'bg-line-strong',
 }
 
+const COUNT_MS = 3600
+
+/**
+ * Draws the track once, when it scrolls into view, and counts up to `total` beside it.
+ * The page arrives finished, so nothing is missing without JavaScript or with reduced motion.
+ */
+function useTrack(section: RefObject<HTMLElement | null>, total: number) {
+  const [count, setCount] = useState(total)
+  useEffect(() => {
+    const summary = section.current?.querySelector<HTMLElement>('.road-summary')
+    const stages = section.current?.querySelectorAll<HTMLElement>('.road-stage')
+    if (!summary || !stages || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Already on screen or passed: hiding it now would be a flash.
+    if (summary.getBoundingClientRect().top < innerHeight) return
+
+    let frame = 0
+    setCount(0)
+    for (const el of [summary, ...stages]) el.dataset.draw = 'wait'
+
+    const counter = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        counter.disconnect()
+        summary.dataset.draw = 'run'
+        const start = performance.now()
+        const tick = (now: number) => {
+          const part = Math.min(Math.max((now - start) / COUNT_MS, 0), 1)
+          setCount(Math.round(total * (1 - (1 - part) ** 2)))
+          if (part < 1) frame = requestAnimationFrame(tick)
+        }
+        frame = requestAnimationFrame(tick)
+      },
+      { threshold: 1 },
+    )
+    counter.observe(summary)
+
+    // Stages that come into view together follow one another. On phones the rest wait for a swipe.
+    const track = new IntersectionObserver(
+      (entries) => {
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach(({ target }, i) => {
+            const stage = target as HTMLElement
+            track.unobserve(stage)
+            stage.style.setProperty('--at', String(i))
+            stage.dataset.draw = 'run'
+          })
+      },
+      { rootMargin: '0px 0px -20% 0px' },
+    )
+    for (const stage of stages) track.observe(stage)
+    return () => {
+      counter.disconnect()
+      track.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [section, total])
+  return count
+}
+
 export function ComplianceMap() {
   const { t } = useStrings()
   const c = t.compliance
   const rows = c.rows as (typeof c.rows)[number][]
   const statusOf = (s: string) => (order.includes(s as Status) ? (s as Status) : 'progress')
   const count = (s: Status) => rows.filter((r) => statusOf(r.status) === s).length
-  const summary = c.progress.replace('{done}', String(count('supported'))).replace('{total}', String(rows.length))
+  const section = useRef<HTMLElement>(null)
+  const done = useTrack(section, count('supported'))
+  const summary = (n: number) => c.progress.replace('{done}', String(n)).replace('{total}', String(rows.length))
   const groups = [...new Set(rows.map((r) => r.group))].map((key) => {
     const list = rows.filter((r) => r.group === key)
     const states = list.map((r) => statusOf(r.status))
@@ -58,6 +121,7 @@ export function ComplianceMap() {
 
   return (
     <section
+      ref={section}
       id="compliance"
       aria-labelledby="compliance-title"
       className="[--done:var(--fg)] [--on-done:var(--page)] dark:[--done:var(--color-emerald-500)] dark:[--on-done:#ffffff]"
@@ -70,9 +134,12 @@ export function ComplianceMap() {
             </h2>
             <p className="mt-3 text-fg-3 text-lg">{c.lead}</p>
           </div>
-          <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
-            <p className="font-medium text-fg">{summary}</p>
-            <div className="mt-3 flex h-2 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
+          <div className="road-summary rounded-2xl border border-line bg-surface p-5 shadow-sm">
+            <p className="font-medium text-fg tabular-nums">
+              <span aria-hidden="true">{summary(done)}</span>
+              <span className="sr-only">{summary(count('supported'))}</span>
+            </p>
+            <div className="road-bar mt-3 flex h-2 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
               {order.map((s) => (count(s) ? <span key={s} className={bar[s]} style={{ flexGrow: count(s) }} /> : null))}
             </div>
             <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-fg-3 text-sm" aria-label={c.columns.status}>
@@ -91,16 +158,16 @@ export function ComplianceMap() {
           {groups.map((group, g) => {
             const next = groups[g + 1]
             return (
-              <li key={group.key} className="flex w-[17rem] shrink-0 snap-start flex-col pr-4 lg:w-auto">
-                <h3 className="mb-3 font-medium text-fg-4 text-xs uppercase tracking-wider">
+              <li key={group.key} className="road-stage flex w-[17rem] shrink-0 snap-start flex-col pr-4 lg:w-auto">
+                <h3 className="road-title mb-3 font-medium text-fg-4 text-xs uppercase tracking-wider">
                   {(c.groups as Record<string, string>)[group.key] ?? group.key}
                 </h3>
                 <div className="relative flex h-6 items-center">
-                  <Node status={group.status} />
+                  <Node status={group.status} className="road-node" />
                   {/* The track: solid into finished stages, dashed into stages still underway. */}
                   <span
                     className={cn(
-                      'absolute top-1/2 right-0 left-6',
+                      'road-track absolute top-1/2 right-0 left-6',
                       !next && 'right-4 [mask-image:linear-gradient(90deg,#000,transparent)]',
                     )}
                     aria-hidden="true"
@@ -115,17 +182,17 @@ export function ComplianceMap() {
                 </div>
                 <div
                   className={cn(
-                    'mt-4 flex flex-1 flex-col rounded-xl border bg-surface',
+                    'road-card mt-4 flex flex-1 flex-col rounded-xl border bg-surface',
                     group.status === 'supported' ? 'border-line shadow-sm' : 'border-line-strong border-dashed',
                   )}
                 >
                   <ul className="flex-1 divide-y divide-line">
-                    {group.list.map((row) => {
+                    {group.list.map((row, r) => {
                       const status = statusOf(row.status)
                       return (
-                        <li key={row.rule} className="flex items-start gap-2.5 px-4 py-2.5">
+                        <li key={row.rule} style={{ '--row': r } as CSSProperties} className="flex items-start gap-2.5 px-4 py-2.5">
                           <span className="mt-0.5">
-                            <Node status={status} small />
+                            <Node status={status} small className="road-tick" />
                           </span>
                           <span className={cn('flex-1 text-sm', status === 'supported' ? 'text-fg' : 'text-fg-2')}>
                             {row.rule}

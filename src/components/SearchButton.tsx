@@ -11,7 +11,8 @@ const SearchDialog = lazy(loadSearch)
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))
 
-export function SearchSlot({ className }: { className?: string }) {
+/** A round button in the corner of every page. It widens to show its name and shortcut. */
+export function SearchButton() {
   const { ui } = useStrings()
   const [mounted, setMounted] = useState(false)
   const [open, setOpen] = useState(false)
@@ -33,7 +34,13 @@ export function SearchSlot({ className }: { className?: string }) {
   }, [])
 
   return (
-    <>
+    <search
+      className={cn(
+        'fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 transition-transform duration-300 sm:right-6 sm:bottom-6 print:hidden',
+        // Moves up while the phone Install bar is showing.
+        'max-sm:in-[body:has([data-install-bar])]:-translate-y-16',
+      )}
+    >
       <button
         type="button"
         aria-label={ui.search.label}
@@ -44,22 +51,22 @@ export function SearchSlot({ className }: { className?: string }) {
           setMounted(true)
           setOpen(true)
         }}
-        className={cn(
-          'inline-flex size-8 items-center justify-center gap-2 rounded-lg text-fg-2 text-sm transition-colors hover:bg-muted hover:text-fg lg:w-64 lg:justify-start xl:w-44 lg:border lg:border-line-strong lg:bg-surface lg:px-2.5 lg:hover:border-fg/30 lg:hover:bg-surface',
-          className,
-        )}
+        className="group flex h-12 min-w-12 items-center rounded-full bg-inverse pl-3.5 text-on-inverse shadow-lg outline-offset-2 focus-visible:outline-2 focus-visible:outline-fg"
       >
-        <IconSearch className="size-4" aria-hidden="true" />
-        <span className="hidden text-fg-2 lg:inline">{ui.search.label}</span>
-        <kbd className="ml-auto hidden rounded border border-line-strong px-1 font-sans text-fg-2 text-xs leading-4 lg:inline">
-          {apple ? '⌘K' : 'Ctrl K'}
-        </kbd>
+        <IconSearch className="size-5 shrink-0" aria-hidden="true" />
+        <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 sm:group-focus-visible:grid-cols-[1fr] sm:group-hover:grid-cols-[1fr]">
+          <span className="flex items-center gap-2 overflow-hidden whitespace-nowrap font-medium text-sm">
+            <span className="pl-2.5">{ui.search.label}</span>
+            <kbd className="rounded border border-on-inverse/30 px-1 font-sans text-xs leading-4">{apple ? '⌘K' : 'Ctrl K'}</kbd>
+          </span>
+        </span>
+        <span className="w-3.5" />
       </button>
       {mounted && (
         <Suspense fallback={null}>
           <SearchDialog open={open} onOpenChange={setOpen} />
         </Suspense>
       )}
-    </>
+    </search>
   )
 }

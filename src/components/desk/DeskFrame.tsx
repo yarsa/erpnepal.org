@@ -1,4 +1,4 @@
-import { IconChevronRight, IconList, IconPlus, IconSelector } from '@tabler/icons-react'
+import { type Icon, IconChevronRight, IconList, IconPlus, IconRefresh, IconSelector } from '@tabler/icons-react'
 import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { useDesk } from './context'
@@ -6,6 +6,7 @@ import { Btn, headIcons, IconBtn } from './ui'
 
 const menus = ['View', 'Create', 'Actions', 'List View']
 const phone = ['prev', 'next', 'refresh']
+const icons: Record<string, Icon> = { 'List View': IconList, Refresh: IconRefresh }
 
 /** The top of every page of the app: breadcrumbs, title and buttons. */
 export function DeskFrame({
@@ -72,9 +73,11 @@ export function DeskFrame({
                   key={name}
                   label={name}
                   solid={name === 'Create'}
-                  icon={name === 'List View' ? IconList : undefined}
+                  icon={icons[name]}
                   after={menus.includes(name) ? IconSelector : undefined}
-                  className={name.startsWith('Bulk') ? 'hidden @min-[760px]:inline-flex' : 'hidden @min-[560px]:inline-flex'}
+                  className={cn(
+                    name !== 'Refresh' && (name.startsWith('Bulk') ? 'hidden @min-[760px]:inline-flex' : 'hidden @min-[560px]:inline-flex'),
+                  )}
                 />
               ),
             )}

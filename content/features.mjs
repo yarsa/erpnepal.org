@@ -181,7 +181,7 @@ export const features = [
       },
       {
         "heading": "Salary components and tax slabs",
-        "body": "Tax slabs use the employee's marital status and the company fiscal year.",
+        "body": "The same yearly tax slabs apply to married and unmarried employees. SSF contributors don't pay the 1% on the first slab.",
         "items": [
           "Minimum basic salary.",
           "Gratuity and employee grades.",

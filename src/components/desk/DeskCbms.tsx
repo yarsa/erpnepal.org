@@ -32,7 +32,7 @@ export default function DeskCbms() {
         IconCircleCheck,
         'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400',
         'Sending to IRD',
-        'Every invoice reached IRD. The last one was just now.',
+        'Every invoice this month reached IRD. The last one was just now.',
       ] as const)
   const stats = [
     { label: 'Reached IRD', value: INVOICES.length, sub: 'Submitted invoices' },
@@ -81,7 +81,7 @@ export default function DeskCbms() {
             </div>
             <p className={cn(box, 'mt-3 flex items-center gap-2 p-3 text-fg-3 text-sm')}>
               <span className="size-2 rounded-full bg-emerald-600" aria-hidden="true" />
-              Nothing. Every invoice reached IRD.
+              Nothing. Every invoice this month reached IRD.
             </p>
             <p className={cn(heading, 'mt-6 mb-3')}>IRD Sign-in</p>
             <DeskGrid grid={SIGN_IN} />

@@ -1,9 +1,14 @@
 export default {
   nav: [
     { label: 'Features', href: '/features/' },
-    { label: 'Add-ons', href: '/addons/' },
-    { label: 'Guides', href: '/guides/' },
-    { label: 'Workflows', href: '/workflows/' },
+    {
+      label: 'Resources',
+      items: [
+        { label: 'Add-ons', href: '/addons/', icon: 'lucide-plug', body: 'QR payments, SMS and attendance devices.' },
+        { label: 'Guides', href: '/guides/', icon: 'lucide-book-open', body: 'Short answers on VAT, CBMS and payroll.' },
+        { label: 'Workflows', href: '/workflows/', icon: 'lucide-git-branch', body: 'See where your business can start.' },
+      ],
+    },
   ],
   install: { label: 'Install', href: '/#get-started' },
   home: 'Home',

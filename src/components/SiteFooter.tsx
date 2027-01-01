@@ -46,7 +46,8 @@ export function SiteFooter() {
   const small = 'inline-flex min-h-10 items-center gap-1 transition-colors hover:text-fg hover:underline hover:underline-offset-4'
   return (
     <footer className="border-line border-t bg-page text-fg">
-      <div className="mx-auto max-w-6xl px-5 pt-14 pb-5 md:px-8">
+      {/* Extra space below xl keeps the floating search button off "Back to top". */}
+      <div className="mx-auto max-w-6xl px-5 pt-14 pb-20 md:px-8 xl:pb-5">
         <div className="grid gap-10 lg:grid-cols-[15.75rem_minmax(0,1fr)] lg:gap-16">
           <div>
             <a href={homePath[locale]} className="inline-flex items-center gap-2.5 font-semibold text-xl tracking-tight">

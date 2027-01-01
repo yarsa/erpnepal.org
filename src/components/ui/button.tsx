@@ -24,6 +24,9 @@ export const buttonVariants = cva(
   },
 )
 
+/** The Install button's dark mode look, shared by the hero and the navbar. Use with the outline variant. */
+export const installOutline = 'dark:border-orange-700 dark:bg-transparent dark:font-semibold dark:text-white dark:hover:bg-orange-700/30'
+
 export type ButtonVariants = VariantProps<typeof buttonVariants>
 
 export function Button({ className, variant, size, type = 'button', ...props }: ComponentProps<'button'> & ButtonVariants) {

@@ -94,7 +94,7 @@ export const landings = [
       'Free, open-source payroll software for Nepal on Frappe HR: SSF, EPF and CIT, tax slabs, gratuity, minimum salary, and leave on Nepali dates.',
     eyebrow: 'Payroll software',
     answer:
-      'Nepal Compliance adds Nepal payroll to Frappe HR for free: SSF, EPF and CIT contributions, tax slabs by marital status, gratuity, and leave on Nepali dates.',
+      'Nepal Compliance adds Nepal payroll to Frappe HR for free: SSF, EPF and CIT contributions, yearly tax slabs, gratuity, and leave on Nepali dates.',
     audience: 'For HR teams, payroll staff and accountants in Nepal.',
     sections: [
       {
@@ -104,7 +104,7 @@ export const landings = [
           'Social Security Fund (SSF) contributions.',
           "Employees' Provident Fund (EPF) contributions.",
           'CIT, insurance and other optional contributions.',
-          'Income tax slabs by marital status and fiscal year.',
+          'Income tax slabs by fiscal year.',
           'Grades, gratuity and minimum basic salary.',
           'Sick and home leave allocated from days worked.',
           'Biometric attendance with a free sync tool.',
@@ -112,7 +112,7 @@ export const landings = [
       },
       {
         heading: 'Contributions and tax slabs',
-        body: 'Choose the contributions that apply to each employee. Tax slabs use the employee’s filing status, as an individual or a household, and the company fiscal year. Your payroll professional should confirm the slabs and rates at the start of each fiscal year.',
+        body: 'Choose the contributions that apply to each employee. The same yearly tax slabs apply to married and unmarried employees, and SSF contributors don’t pay the 1% on the first slab. Your payroll professional should confirm the slabs and rates at the start of each fiscal year.',
       },
       {
         heading: 'An example salary slip',
@@ -144,7 +144,7 @@ export const landings = [
       },
       {
         question: 'Are tax slabs updated automatically?',
-        answer: 'Slabs are set by fiscal year and filing status. Confirm them with your payroll professional each year.',
+        answer: 'Slabs are set by fiscal year, and are the same for married and unmarried employees. Confirm them with your payroll professional each year.',
       },
       {
         question: 'Does it support biometric attendance?',
