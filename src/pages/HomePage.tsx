@@ -1,3 +1,4 @@
+import { ClosingCta } from '../components/ClosingCta'
 import { CommunityBand } from '../components/CommunityBand'
 import { ComplianceMap } from '../components/ComplianceMap'
 import { ExploreMore } from '../components/ExploreMore'
@@ -27,6 +28,7 @@ export default function HomePage() {
         <FaqList />
         <ExploreMore />
         <CommunityBand />
+        <ClosingCta />
         <StickyInstall />
       </FeatureTabProvider>
     </CalendarProvider>

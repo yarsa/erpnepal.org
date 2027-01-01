@@ -142,6 +142,7 @@ const homeStrings = (t: typeof home) => [
   ...t.getStarted.technical.commands,
   ...t.faq.items.flatMap((i) => [i.q, i.a]),
   ...t.explore.cards.map((c) => c.title),
+  t.closing.title,
   t.footer.tagline,
 ]
 let checked = expectText('', homeStrings(home))

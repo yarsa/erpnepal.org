@@ -326,6 +326,7 @@ export default {
       { label: 'Contributing guide', href: `${repo}/blob/master/CONTRIBUTING.md` },
     ],
   },
+  closing: { title: 'Ready to try ERP?', action: { label: 'Install free', href: '#get-started' } },
   footer: {
     solutions: [
       { label: 'Accounting software', href: '/accounting-software-nepal/' },
