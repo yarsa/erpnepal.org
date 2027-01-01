@@ -1,17 +1,42 @@
 import { IconArrowRight } from '@tabler/icons-react'
+import { useState } from 'react'
+import { cn } from '../lib/cn'
 import { useStrings } from '../lib/i18n'
 import { LinkButton } from './ui/button'
 
+const layers = ['range', 'birds', 'hills', 'water', 'town', 'flags']
+// Hidden below sm and lazy, so phones don't download the drawing.
+const art = 'absolute -bottom-px hidden h-auto select-none dark:hue-rotate-180 dark:invert'
+
 export function ClosingCta() {
   const { t } = useStrings()
+  const [still, setStill] = useState(false)
   const { title, action } = t.closing
   return (
     <section
       id="closing"
       aria-labelledby="closing-title"
-      className="relative overflow-hidden px-5 pt-10 pb-20 text-center sm:h-[calc(13.5rem+22vw)] sm:pb-0"
+      // The river fades into the footer, so cover the footer's top line.
+      className={cn(
+        'relative overflow-hidden px-5 pt-10 pb-20 text-center sm:h-[calc(13.5rem+24vw)] sm:pb-0',
+        !still && 'sm:motion-safe:-mb-px sm:motion-safe:bg-page',
+      )}
     >
-      {/* Lazy and hidden below sm, so phones don't download the drawing. */}
+      {!still &&
+        layers.map((layer) => (
+          <img
+            key={layer}
+            src={`/assets/art/valley/${layer}.svg`}
+            alt=""
+            width={1560}
+            height={550}
+            loading="lazy"
+            decoding="async"
+            onError={() => setStill(true)}
+            className={cn(art, 'valley-layer max-w-none sm:motion-safe:block')}
+          />
+        ))}
+      {/* One static drawing, for reduced motion or if a layer fails to load. */}
       <img
         src="/assets/art/kathmandu-valley.svg"
         alt=""
@@ -19,7 +44,7 @@ export function ClosingCta() {
         height={520}
         loading="lazy"
         decoding="async"
-        className="absolute inset-x-0 -bottom-px hidden h-auto w-full max-w-none select-none sm:block dark:hue-rotate-180 dark:invert"
+        className={cn(art, 'inset-x-0 w-full', still ? 'sm:block' : 'sm:motion-reduce:block')}
       />
       <div className="relative">
         <h2 id="closing-title" className="heading text-4xl md:text-5xl">

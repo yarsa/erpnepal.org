@@ -134,6 +134,12 @@ body {
   color: transparent;
 }
 
+/* Closing section drawing: the layers run slightly past both edges of the page. */
+.valley-layer {
+  left: -4.17%;
+  width: 108.34%;
+}
+
 :lang(ne) {
   font-family: "Noto Sans Devanagari Variable", "Inter Variable", sans-serif;
 }

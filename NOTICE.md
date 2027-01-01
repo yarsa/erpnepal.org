@@ -2,6 +2,8 @@
 
 The erpnepal.org website code in this repository is licensed under the [Apache License 2.0](LICENSE). It includes or depends on the third-party material listed below, each under its own licence.
 
+The illustrations in `public/assets/art/` are original to this project and under the same Apache License 2.0.
+
 ## Nepal Compliance assets
 
 From [yarsa/nepal-compliance](https://github.com/yarsa/nepal-compliance), licensed under GPL-3.0. The full licence text is in [`public/assets/nepal-compliance-LICENSE.txt`](public/assets/nepal-compliance-LICENSE.txt), and these files remain under it.
