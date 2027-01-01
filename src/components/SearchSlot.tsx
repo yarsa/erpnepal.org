@@ -50,8 +50,8 @@ export function SearchSlot({ className }: { className?: string }) {
         )}
       >
         <IconSearch className="size-4" aria-hidden="true" />
-        <span className="hidden text-fg-3 lg:inline">{ui.search.label}</span>
-        <kbd className="ml-auto hidden rounded border border-line-strong px-1 font-sans text-fg-3 text-xs leading-4 lg:inline">
+        <span className="hidden text-fg-2 lg:inline">{ui.search.label}</span>
+        <kbd className="ml-auto hidden rounded border border-line-strong px-1 font-sans text-fg-2 text-xs leading-4 lg:inline">
           {apple ? '⌘K' : 'Ctrl K'}
         </kbd>
       </button>
