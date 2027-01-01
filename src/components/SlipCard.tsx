@@ -1,16 +1,14 @@
-import { useCalendar } from '../lib/calendar'
 import { cn } from '../lib/cn'
 import { useStrings } from '../lib/i18n'
 
 /** Demo salary slip (demo data only). */
 export function SlipCard() {
   const { t } = useStrings()
-  const { calendar } = useCalendar()
   const slip = t.demo.slip
   return (
     <div className="p-6">
       <p className="text-fg-4 text-sm">{slip.heading}</p>
-      <p className="mt-1 font-medium text-fg text-lg">{t.dates.slipPeriod[calendar]}</p>
+      <p className="mt-1 font-medium text-fg text-lg">{t.dates.slipPeriod}</p>
       <table className="mt-5 w-full text-sm">
         <tbody>
           {slip.lines.map((line) => {

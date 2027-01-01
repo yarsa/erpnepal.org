@@ -1,10 +1,10 @@
 // Renders every page to static HTML after `vite build`, so content works without
 // JavaScript and search engines see it. React then hydrates on the client.
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import type * as Server from '../src/entry-server'
 import type { PageRef } from '../src/pages/registry'
 import type { Route } from '../src/routes'
-import { loadStats } from './stats'
+import { loadStats, photoDir } from './stats'
 
 // SITE_URL is set by the Pages workflow; locally the custom domain is assumed.
 const site = new URL(process.env.SITE_URL || 'https://erpnepal.org/')
@@ -28,6 +28,9 @@ const manifest: Record<string, { file: string; imports?: string[] }> = JSON.pars
   await readFile(new URL('.vite/manifest.json', dist), 'utf8'),
 )
 const stats = await loadStats()
+const people = new URL('assets/people/', dist)
+await mkdir(people, { recursive: true })
+for (const name of stats.photos) await copyFile(new URL(name, photoDir), new URL(name, people))
 
 // The client loads the page's own chunk and locale copy before hydrating;
 // preload them so they download alongside the main bundle, not after it.

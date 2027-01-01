@@ -5,9 +5,9 @@ import { installCommands, readme, repo } from './repo.ts'
 export default {
   // Same dates as home.en.ts; BS strings from nepali-date-converter's Nepali output.
   dates: {
-    invoice: { bs: '२० आश्विन २०८३', ad: '६ अक्टोबर २०२६' },
-    fiscalStart: { bs: '१ श्रावण २०८३', ad: '१७ जुलाई २०२६' },
-    slipPeriod: { bs: 'आश्विन २०८३', ad: 'सेप्टेम्बर–अक्टोबर २०२६' },
+    invoice: '२० आश्विन २०८३',
+    fiscalStart: '१ श्रावण २०८३',
+    slipPeriod: 'आश्विन २०८३',
   },
   hero: {
     eyebrow: 'निःशुल्क IRD सूचीकृत ई-बिलिङ सफ्टवेयर, CBMS सहित',
@@ -21,16 +21,29 @@ export default {
   },
   proof: {
     label: 'प्रोजेक्टका तथ्यहरू',
-    stars: 'GitHub स्टार',
-    forks: 'फोर्क',
-    pulls: 'Docker पुल',
-    license: 'लाइसेन्स',
-    contributors: 'योगदानकर्ता',
+    people: '{n} योगदानकर्ता',
+    stars: '{n} स्टार',
+    forks: '{n} फोर्क',
+    releases: '{n} रिलिज',
+    pulls: 'Docker बाट {n} डाउनलोड',
+    and: ' र ',
+    end: '।',
+    invite: 'जो कोहीले कोड हेर्न, समस्या जानकारी गराउन वा आफ्नै कोड थप्न सक्छन्। तपाईं पनि सक्नुहुन्छ।',
+    contributors: 'कोड कसले लेखेको हो, हेर्नुहोस्',
+    conduct: 'आचारसंहिता',
+    security: 'सुरक्षा नीति',
+    latest: 'नयाँ',
+    today: 'आज',
+    ago: {
+      day: ['{n} दिन पहिले', '{n} दिन पहिले'],
+      week: ['{n} हप्ता पहिले', '{n} हप्ता पहिले'],
+      month: ['{n} महिना पहिले', '{n} महिना पहिले'],
+      year: ['{n} वर्ष पहिले', '{n} वर्ष पहिले'],
+    },
+    star: 'GitHub मा स्टार दिनुहोस्',
   },
   features: {
     title: 'यसले कसरी काम गर्छ?',
-    dateLabel: 'मिति',
-    calendar: { bs: 'वि.सं.', ad: 'ई.सं.' },
     tabsLabel: 'फिचर',
     tabs: [
       {

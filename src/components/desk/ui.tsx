@@ -11,9 +11,8 @@ import {
   IconSettings,
 } from '@tabler/icons-react'
 import type { ReactNode } from 'react'
-import type { Calendar } from '../../lib/calendar'
 import { cn } from '../../lib/cn'
-import { useDesk } from './context'
+import { type Calendar, useDesk } from './context'
 import type { Grid, PillTone } from './types'
 
 // The app's own controls. They follow its look, not the site's buttons and badges.

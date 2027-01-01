@@ -1,4 +1,4 @@
-import type { Calendar } from '../../lib/calendar'
+import type { Calendar } from './context'
 import { ashwin, COMPANY, type FeatureKey, num, rs } from './data'
 import { SLIPS, STRUCTURE } from './payroll'
 import { ATTENDANCE, CBMS, DEALS, fileOf, INVOICES, ITEMS, LEAVES, net, PAPERS, PUNCHES, totalOf, vatOf } from './records'

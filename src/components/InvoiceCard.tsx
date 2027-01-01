@@ -1,4 +1,3 @@
-import { useCalendar } from '../lib/calendar'
 import { useStrings } from '../lib/i18n'
 import { Badge } from './ui/badge'
 import { CheckMark } from './ui/check'
@@ -6,7 +5,6 @@ import { CheckMark } from './ui/check'
 /** Demo tax invoice (demo data only). */
 export function InvoiceCard() {
   const { t } = useStrings()
-  const { calendar } = useCalendar()
   const inv = t.demo.invoice
   return (
     <div className="p-6">
@@ -15,7 +13,7 @@ export function InvoiceCard() {
       <dl className="mt-5 grid grid-cols-2 gap-4 text-sm">
         <div>
           <dt className="text-fg-4">{inv.dateLabel}</dt>
-          <dd className="mt-0.5 text-fg">{t.dates.invoice[calendar]}</dd>
+          <dd className="mt-0.5 text-fg">{t.dates.invoice}</dd>
         </div>
         <div>
           <dt className="text-fg-4">{inv.customerLabel}</dt>
