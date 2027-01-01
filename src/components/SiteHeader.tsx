@@ -125,12 +125,17 @@ export function SiteHeader({ path }: { path: string }) {
             href={repo}
             rel="noopener"
             aria-label={stars ? `${ui.a11y.github}, ${stars} ${ui.a11y.stars}` : ui.a11y.github}
-            className="max-sm:hidden inline-flex h-8 items-center gap-1.5 rounded-lg bg-fg/5 px-2.5 text-fg-2 text-sm transition-colors hover:bg-fg/10 hover:text-fg"
+            className="group hidden h-8 items-stretch overflow-hidden rounded-lg border border-line-strong bg-surface text-fg text-sm transition-colors hover:border-fg/40 sm:inline-flex"
           >
-            <IconBrandGithub className="size-4" aria-hidden="true" />
+            <span className="grid w-8 place-items-center transition-colors group-hover:bg-muted">
+              <IconBrandGithub className="size-4" aria-hidden="true" />
+            </span>
             {stars && (
-              <span className="hidden items-center gap-1 tabular-nums sm:inline-flex" aria-hidden="true">
-                <IconStar className="size-3.5" />
+              <span
+                className="hidden items-center gap-1 border-line-strong border-l bg-muted px-2 font-medium tabular-nums md:inline-flex"
+                aria-hidden="true"
+              >
+                <IconStar className="size-3.5 group-hover:fill-current" />
                 {stars}
               </span>
             )}

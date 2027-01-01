@@ -31,6 +31,6 @@ export default {
     stars: 'स्टार',
     site: 'साइट',
     project: 'प्रोजेक्ट',
-    solutions: 'नेपालका लागि सफ्टवेयर',
+    solutions: 'नेपालका लागि ERP',
   },
 } satisfies typeof en

@@ -1,12 +1,9 @@
-import { IconArrowUpRight, IconBrandGithub } from '@tabler/icons-react'
+import { IconArrowUp, IconArrowUpRight } from '@tabler/icons-react'
 import { homePath, useStrings } from '../lib/i18n'
-import { compact, useStats } from '../lib/stats'
 import { Badge } from './ui/badge'
-import { LinkButton } from './ui/button'
 
 const isExternal = (href: string) => /^https?:/.test(href)
-// min-h-10 gives each link a 40 px tap target without changing the look.
-const link = 'group inline-flex min-h-10 items-center gap-1 text-fg-3 transition-colors hover:text-fg'
+const rel = (href: string) => (isExternal(href) ? 'noopener' : undefined)
 
 interface FooterLink {
   label: string
@@ -17,25 +14,24 @@ interface FooterLink {
 function LinkGroup({ id, title, items }: { id: string; title: string; items: readonly FooterLink[] }) {
   return (
     <nav aria-labelledby={id}>
-      <h2 id={id} className="font-medium text-fg text-sm">
+      <h2 id={id} className="font-semibold text-base text-fg">
         {title}
       </h2>
-      <ul className="mt-3">
+      <ul className="mt-2.5 text-[0.9375rem]">
         {items.map((item) => (
           <li key={item.href}>
-            <a href={item.href} rel={isExternal(item.href) ? 'noopener' : undefined} className={link}>
+            <a
+              href={item.href}
+              rel={rel(item.href)}
+              className="group inline-flex min-h-10 items-center gap-1 text-fg-2 transition hover:translate-x-0.5 hover:text-fg hover:underline hover:underline-offset-4 motion-reduce:hover:translate-x-0 md:min-h-[2.0625rem]"
+            >
               {item.label}
               {item.badge && (
                 <Badge tone="amber" size="sm" className="ml-1">
                   {item.badge}
                 </Badge>
               )}
-              {isExternal(item.href) && (
-                <IconArrowUpRight
-                  className="size-3.5 opacity-60 transition group-hover:translate-x-px group-hover:-translate-y-px group-hover:opacity-100"
-                  aria-hidden="true"
-                />
-              )}
+              {isExternal(item.href) && <IconArrowUpRight className="size-3.5 text-fg-3 group-hover:text-fg" aria-hidden="true" />}
             </a>
           </li>
         ))}
@@ -46,65 +42,54 @@ function LinkGroup({ id, title, items }: { id: string; title: string; items: rea
 
 export function SiteFooter() {
   const { locale, t, ui } = useStrings()
-  const stats = useStats()
-  const stars = stats.stars != null ? compact.format(stats.stars) : null
   const credit = t.footer.credit
-  const github = t.footer.links[0]
+  const small = 'inline-flex min-h-10 items-center gap-1 transition-colors hover:text-fg hover:underline hover:underline-offset-4'
   return (
-    <footer className="inverse inverse-black overflow-hidden bg-surface text-fg dark:bg-black">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 pt-16 pb-12 md:px-8 md:pt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div className="max-w-sm">
-          <a href={homePath[locale]} className="inline-flex items-center gap-2.5 font-semibold text-lg">
-            <span className="grid size-10 place-items-center rounded-lg border border-line-strong bg-muted">
-              <img src="/assets/nepal-compliance.svg" width="24" height="24" alt="" className="invert" />
-            </span>
-            Nepal Compliance
-          </a>
-          <p className="mt-4 text-fg-3">{t.footer.tagline}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <LinkButton href={ui.install.href} variant="solid">
-              {ui.install.label}
-            </LinkButton>
-            <LinkButton
-              href={github.href}
-              rel="noopener"
-              aria-label={stars ? `${ui.a11y.github}, ${stars} ${ui.a11y.stars}` : ui.a11y.github}
-            >
-              <IconBrandGithub className="size-4" aria-hidden="true" />
-              {github.label}
-              {stars && <span className="text-fg-3 tabular-nums">{stars}</span>}
-            </LinkButton>
+    <footer className="border-line border-t bg-page text-fg">
+      <div className="mx-auto max-w-6xl px-5 pt-14 pb-5 md:px-8">
+        <div className="grid gap-10 lg:grid-cols-[15.75rem_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <a href={homePath[locale]} className="inline-flex items-center gap-2.5 font-semibold text-xl tracking-tight">
+              <img src="/assets/nepal-compliance.svg" width="32" height="32" alt="" className="shrink-0 dark:invert" />
+              Nepal Compliance
+            </a>
+            <p className="mt-3.5 max-w-60 text-balance text-base text-fg-2">{t.footer.tagline}</p>
+          </div>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+            <LinkGroup id="footer-site" title={ui.a11y.site} items={t.footer.site} />
+            <LinkGroup id="footer-solutions" title={ui.a11y.solutions} items={t.footer.solutions} />
+            <LinkGroup id="footer-project" title={ui.a11y.project} items={t.footer.links} />
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
-          <LinkGroup id="footer-site" title={ui.a11y.site} items={t.footer.site} />
-          <LinkGroup id="footer-solutions" title={ui.a11y.solutions} items={t.footer.solutions} />
-          <LinkGroup id="footer-project" title={ui.a11y.project} items={t.footer.links} />
+        {/* The name set large and fading out; decorative, so hidden from assistive tech. */}
+        <div className="@container mt-12 select-none overflow-hidden" aria-hidden="true">
+          <p className="footer-wordmark whitespace-nowrap pb-2 font-semibold leading-none tracking-tight">Nepal Compliance</p>
         </div>
-      </div>
 
-      {/* The name set large and fading into the panel; decorative, so hidden from assistive tech. */}
-      <div className="@container mx-auto max-w-6xl select-none px-5 md:px-8" aria-hidden="true">
-        <p className="footer-wordmark whitespace-nowrap pb-2 font-semibold leading-none tracking-tight">Nepal Compliance</p>
-      </div>
-
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="flex flex-col gap-2 border-line border-t py-6 text-fg-3 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <p>
+        <div className="flex flex-col gap-x-8 gap-y-1 border-line border-t pt-3 text-fg-2 text-sm lg:flex-row lg:items-center lg:justify-between">
+          <p className="py-2.5">
             {credit.before}
             <a
               href={credit.href}
               rel="noopener"
-              className="text-fg-2 underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg"
+              className="text-fg underline decoration-fg-3 underline-offset-4 transition-colors hover:text-fg"
             >
               {credit.name}
             </a>
             {credit.after}
           </p>
-          <a href="#top" className="inline-flex min-h-10 shrink-0 items-center transition-colors hover:text-fg">
-            {ui.backToTop}
-          </a>
+          <div className="flex shrink-0 flex-wrap gap-x-7">
+            {t.footer.legal.map((item) => (
+              <a key={item.href} href={item.href} rel={rel(item.href)} className={small}>
+                {item.label}
+              </a>
+            ))}
+            <a href="#top" className={small}>
+              {ui.backToTop}
+              <IconArrowUp className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

@@ -345,6 +345,8 @@ export default {
       { label: 'GitHub', href: repo },
       { label: 'Discussions', href: `${repo}/discussions` },
       { label: 'Issues', href: `${repo}/issues` },
+    ],
+    legal: [
       { label: 'GPL-3.0 लाइसेन्स', href: `${repo}/blob/master/LICENSE` },
       { label: 'साइटम्याप', href: '/sitemap.xml' },
     ],

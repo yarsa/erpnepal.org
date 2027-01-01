@@ -83,6 +83,6 @@ export default {
     stars: 'stars',
     site: 'Product',
     project: 'Project',
-    solutions: 'Features',
+    solutions: 'ERP for Nepal',
   },
 }
